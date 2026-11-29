@@ -1,4 +1,4 @@
-#include "../../script_component.hpp"
+#include "..\..\script_component.hpp"
 
 /*
 * Author: Zorn
@@ -56,7 +56,7 @@ private _allPlayers = call BIS_fnc_listPlayers;
 
 _allPlayers = _allPlayers select { (_x distance2D _pos) > 25 };
 
-if (count ( _allPlayers ) != 0) then {
+if (_allPlayers isNotEqualTo []) then {
     _canRON = false;
     systemChat format ["The following players are to far away from the RON Site: %1", _allPlayers apply { name _x } joinString ", "];
 };
