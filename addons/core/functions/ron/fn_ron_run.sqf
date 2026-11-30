@@ -2,29 +2,32 @@
 
 /*
 * Author: Zorn
-* [Description]
+* Runs the RON on the server: time acceleration, transitions on all clients and the time skip.
 *
 * Arguments:
+* 0: Requester <OBJECT>
 *
 * Return Value:
 * None
 *
 * Example:
-* ['something', player] call ron_core_fnc_functionname
+* [player] call ron_core_fnc_ron_run
 *
 * Public: No
 */
 
-// 0. 0: Function Call
+// 0. @0:       Function Call
 // 1. @2:       Show Watch
-// 1. 2-15:     Accelerate Time
+// 1. 6-16:     Accelerate Time
 // 1. 15-29:    Transition to Black
-// 2. @30:      TimeSkip action
-// 3. 31-45:    Transition from Black
-// 3. 45-58:     Deccelerate Time
-// 3. @60:      Hide Watch
-
-
+// 2. @30:      TimeSkip action - decides if the RON got interrupted
+// 3. Not interrupted:
+//    31-45:    Transition from Black
+//    40-50:    Decelerate Time
+//    @60:      Hide Watch
+// 3. Interrupted - the players wake up right away, an enemy patrol is close:
+//    30-33:    Transition from Black, Decelerate Time
+//    @33:      Hide Watch
 
 params ["_requester"];
 
@@ -32,50 +35,94 @@ missionNamespace setVariable [QGVAR(RONinProgress), true, true];
 
 private _previousTimeAcc = timeMultiplier;
 
-// ## Time Acceleration and Time Skip
-// 0. Accelerate Time: 0 for dramatic effect
-setTimeMultiplier 1;
-// 1. Accelerate Time: Start@2: Duration:10
-[ FUNC(gradientTimeAcc), [120, 10], 6 ] call CBA_fnc_waitAndExecute;
-// 2. TimeSkip itself
-[ FUNC(timeSkip), [_requester], 30 ] call CBA_fnc_waitAndExecute;
-// 3. Decellerate to 1 for Dramatic effect
-[ FUNC(gradientTimeAcc), [1, 10], 40 ] call CBA_fnc_waitAndExecute;
-// 4. Reset time to previous time Acceleration
-[ { setTimeMultiplier _this }, _previousTimeAcc, 61] call CBA_fnc_waitAndExecute;
-
-// Fade Audio
-[CBA_fnc_globalEvent, [ QGVAR(EH_fadeEnvironment),["FADEOUT", 7]], 22] call CBA_fnc_waitAndExecute;
-[CBA_fnc_globalEvent, [ QGVAR(EH_fadeEnvironment),[ "FADEIN", 7]], 31] call CBA_fnc_waitAndExecute;
-
-
-// ## Transitions
 private _mode = missionNamespace getVariable [QSET(displayMode), "DIGITAL"];
 // Temp: Default to "DIGITAL" when SOG not loaded.
 if (_mode == "WATCH" && { !isClass (configFile >> "CfgPatches" >> "missions_f_vietnam") }) then { _mode = "DIGITAL" };
+
+
+// ## Phase 1: until the time skip
+
+// Accelerate Time: 1 for dramatic effect, then up to 120 from 6s on
+setTimeMultiplier 1;
+[ FUNC(gradientTimeAcc), [120, 10], 6 ] call CBA_fnc_waitAndExecute;
+
+// Fade Audio
+[CBA_fnc_globalEvent, [ QGVAR(EH_fadeEnvironment),["FADEOUT", 7]], 22] call CBA_fnc_waitAndExecute;
 
 switch (_mode) do {
     case "DIGITAL": {
         [CBA_fnc_globalEvent, [ QGVAR(EH_digital), [ "Ron_RscDigitalClock_layer", true, 2 ] ], 0.1] call CBA_fnc_waitAndExecute;
         [CBA_fnc_globalEvent, [ QGVAR(EH_basic_fade), [   "TOBLACK", 14 ] ], 15] call CBA_fnc_waitAndExecute;
-        [CBA_fnc_globalEvent, [ QGVAR(EH_basic_fade), [ "FROMBLACK", 14 ] ], 31] call CBA_fnc_waitAndExecute;
-        [CBA_fnc_globalEvent, [ QGVAR(EH_digital), [ "Ron_RscDigitalClock_layer", false, 2 ] ], 58] call CBA_fnc_waitAndExecute;
-        [{ missionNamespace setVariable [QGVAR(RONinProgress), nil, true] }, [''], 70] call CBA_fnc_waitAndExecute;
     };
     case "WATCH": {
         [CBA_fnc_globalEvent, [ QGVAR(EH_watch), [ "watch_display", [true]                          ] ],  2] call CBA_fnc_waitAndExecute;
         [CBA_fnc_globalEvent, [ QGVAR(EH_watch), [ "watch_fade",    [  "TOBLACK", "BACKGROUND", 10] ] ],  5] call CBA_fnc_waitAndExecute;
         [CBA_fnc_globalEvent, [ QGVAR(EH_watch), [ "watch_fade",    [  "TOBLACK",    "OVERLAY", 14] ] ], 15] call CBA_fnc_waitAndExecute;
-        [CBA_fnc_globalEvent, [ QGVAR(EH_watch), [ "watch_fade",    ["FROMBLACK",    "OVERLAY", 14] ] ], 31] call CBA_fnc_waitAndExecute;
-        [CBA_fnc_globalEvent, [ QGVAR(EH_watch), [ "watch_fade",    ["FROMBLACK", "BACKGROUND", 10] ] ], 45] call CBA_fnc_waitAndExecute;
-        [CBA_fnc_globalEvent, [ QGVAR(EH_watch), [ "watch_display", [false]                         ] ], 60] call CBA_fnc_waitAndExecute;
-        
-        [{ missionNamespace setVariable [QGVAR(RONinProgress), nil, true] }, [''], 70] call CBA_fnc_waitAndExecute;
     };
     case "NONE": {
         [CBA_fnc_globalEvent, [ QGVAR(EH_basic_fade), [ "TOBLACK",   14 ] ], 15] call CBA_fnc_waitAndExecute;
-        [CBA_fnc_globalEvent, [ QGVAR(EH_basic_fade), [ "FROMBLACK", 14 ] ], 31] call CBA_fnc_waitAndExecute;
-        [{ missionNamespace setVariable [QGVAR(RONinProgress), nil, true] }, [''], 40] call CBA_fnc_waitAndExecute;
     };
 };
 
+
+// ## Phase 2: the time skip, then waking up - slow, or right away when interrupted
+
+[{
+    params ["_requester", "_mode", "_previousTimeAcc"];
+
+    private _interrupted = [_requester] call FUNC(timeSkip);
+
+    // [delay, code, args] relative to now
+    private _schedule = if (_interrupted) then {
+        [
+            [0,  { [1, 2] call FUNC(gradientTimeAcc) }, []],
+            [0,  { [QGVAR(EH_fadeEnvironment), ["FADEIN", 2]] call CBA_fnc_globalEvent }, []],
+            [3,  { setTimeMultiplier _this }, _previousTimeAcc],
+            [10, { missionNamespace setVariable [QGVAR(RONinProgress), nil, true] }, []]
+        ] + (switch (_mode) do {
+            case "DIGITAL": {[
+                [0, { [QGVAR(EH_basic_fade), ["FROMBLACK", 3]] call CBA_fnc_globalEvent }, []],
+                [1, { [QGVAR(EH_digital), ["Ron_RscDigitalClock_layer", false, 2]] call CBA_fnc_globalEvent }, []]
+            ]};
+            case "WATCH": {[
+                [0, { [QGVAR(EH_watch), ["watch_fade", ["FROMBLACK", "OVERLAY", 3]]] call CBA_fnc_globalEvent }, []],
+                [3, { [QGVAR(EH_watch), ["watch_display", [false]]] call CBA_fnc_globalEvent }, []]
+            ]};
+            case "NONE": {[
+                [0, { [QGVAR(EH_basic_fade), ["FROMBLACK", 3]] call CBA_fnc_globalEvent }, []]
+            ]};
+            default {[]};
+        })
+    } else {
+        [
+            [1,  { [QGVAR(EH_fadeEnvironment), ["FADEIN", 7]] call CBA_fnc_globalEvent }, []],
+            [10, { [1, 10] call FUNC(gradientTimeAcc) }, []],
+            [31, { setTimeMultiplier _this }, _previousTimeAcc]
+        ] + (switch (_mode) do {
+            case "DIGITAL": {[
+                [1,  { [QGVAR(EH_basic_fade), ["FROMBLACK", 14]] call CBA_fnc_globalEvent }, []],
+                [28, { [QGVAR(EH_digital), ["Ron_RscDigitalClock_layer", false, 2]] call CBA_fnc_globalEvent }, []],
+                [40, { missionNamespace setVariable [QGVAR(RONinProgress), nil, true] }, []]
+            ]};
+            case "WATCH": {[
+                [1,  { [QGVAR(EH_watch), ["watch_fade", ["FROMBLACK", "OVERLAY", 14]]] call CBA_fnc_globalEvent }, []],
+                [15, { [QGVAR(EH_watch), ["watch_fade", ["FROMBLACK", "BACKGROUND", 10]]] call CBA_fnc_globalEvent }, []],
+                [30, { [QGVAR(EH_watch), ["watch_display", [false]]] call CBA_fnc_globalEvent }, []],
+                [40, { missionNamespace setVariable [QGVAR(RONinProgress), nil, true] }, []]
+            ]};
+            case "NONE": {[
+                [1,  { [QGVAR(EH_basic_fade), ["FROMBLACK", 14]] call CBA_fnc_globalEvent }, []],
+                [10, { missionNamespace setVariable [QGVAR(RONinProgress), nil, true] }, []]
+            ]};
+            default {[
+                [10, { missionNamespace setVariable [QGVAR(RONinProgress), nil, true] }, []]
+            ]};
+        })
+    };
+
+    {
+        _x params ["_delay", "_code", "_args"];
+        [_code, _args, _delay] call CBA_fnc_waitAndExecute;
+    } forEach _schedule;
+
+}, [_requester, _mode, _previousTimeAcc], 30] call CBA_fnc_waitAndExecute;
