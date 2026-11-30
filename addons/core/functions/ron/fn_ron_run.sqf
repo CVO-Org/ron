@@ -40,6 +40,9 @@ missionNamespace setVariable [QGVAR(RONinProgress), true, true];
 
 [QPVAR(started), [_requester, SET(timeFrame_Mode)]] call CBA_fnc_globalEvent;
 
+// who sees the transition: everyone ([]), or only the players of the requester's group
+GVAR(transitionTargets) = [[], (units group _requester) select { isPlayer _x }] select (SET(condition_playerCheck) == "GROUP");
+
 private _previousTimeAcc = timeMultiplier;
 
 private _mode = missionNamespace getVariable [QSET(displayMode), "DIGITAL"];
@@ -54,20 +57,20 @@ setTimeMultiplier 1;
 [ FUNC(gradientTimeAcc), [120, 10], 6 ] call CBA_fnc_waitAndExecute;
 
 // Fade Audio
-[CBA_fnc_globalEvent, [ QGVAR(EH_fadeEnvironment),["FADEOUT", 7]], 22] call CBA_fnc_waitAndExecute;
+[FUNC(sendTransition), [ QGVAR(EH_fadeEnvironment),["FADEOUT", 7]], 22] call CBA_fnc_waitAndExecute;
 
 switch (_mode) do {
     case "DIGITAL": {
-        [CBA_fnc_globalEvent, [ QGVAR(EH_digital), [ "Ron_RscDigitalClock_layer", true, 2 ] ], 0.1] call CBA_fnc_waitAndExecute;
-        [CBA_fnc_globalEvent, [ QGVAR(EH_basic_fade), [   "TOBLACK", 14 ] ], 15] call CBA_fnc_waitAndExecute;
+        [FUNC(sendTransition), [ QGVAR(EH_digital), [ "Ron_RscDigitalClock_layer", true, 2 ] ], 0.1] call CBA_fnc_waitAndExecute;
+        [FUNC(sendTransition), [ QGVAR(EH_basic_fade), [   "TOBLACK", 14 ] ], 15] call CBA_fnc_waitAndExecute;
     };
     case "WATCH": {
-        [CBA_fnc_globalEvent, [ QGVAR(EH_watch), [ "watch_display", [true]                          ] ],  2] call CBA_fnc_waitAndExecute;
-        [CBA_fnc_globalEvent, [ QGVAR(EH_watch), [ "watch_fade",    [  "TOBLACK", "BACKGROUND", 10] ] ],  5] call CBA_fnc_waitAndExecute;
-        [CBA_fnc_globalEvent, [ QGVAR(EH_watch), [ "watch_fade",    [  "TOBLACK",    "OVERLAY", 14] ] ], 15] call CBA_fnc_waitAndExecute;
+        [FUNC(sendTransition), [ QGVAR(EH_watch), [ "watch_display", [true]                          ] ],  2] call CBA_fnc_waitAndExecute;
+        [FUNC(sendTransition), [ QGVAR(EH_watch), [ "watch_fade",    [  "TOBLACK", "BACKGROUND", 10] ] ],  5] call CBA_fnc_waitAndExecute;
+        [FUNC(sendTransition), [ QGVAR(EH_watch), [ "watch_fade",    [  "TOBLACK",    "OVERLAY", 14] ] ], 15] call CBA_fnc_waitAndExecute;
     };
     case "NONE": {
-        [CBA_fnc_globalEvent, [ QGVAR(EH_basic_fade), [ "TOBLACK",   14 ] ], 15] call CBA_fnc_waitAndExecute;
+        [FUNC(sendTransition), [ QGVAR(EH_basic_fade), [ "TOBLACK",   14 ] ], 15] call CBA_fnc_waitAndExecute;
     };
 };
 
@@ -90,42 +93,42 @@ switch (_mode) do {
     private _schedule = if (_interrupted) then {
         [
             [0,  { [1, 2] call FUNC(gradientTimeAcc) }, []],
-            [0,  { [QGVAR(EH_fadeEnvironment), ["FADEIN", 2]] call CBA_fnc_globalEvent }, []],
+            [0,  { [QGVAR(EH_fadeEnvironment), ["FADEIN", 2]] call FUNC(sendTransition) }, []],
             [3,  { setTimeMultiplier _this }, _previousTimeAcc],
             [10, _finish, [_requester, _interrupted]]
         ] + (switch (_mode) do {
             case "DIGITAL": {[
-                [0, { [QGVAR(EH_basic_fade), ["FROMBLACK", 3]] call CBA_fnc_globalEvent }, []],
-                [1, { [QGVAR(EH_digital), ["Ron_RscDigitalClock_layer", false, 2]] call CBA_fnc_globalEvent }, []]
+                [0, { [QGVAR(EH_basic_fade), ["FROMBLACK", 3]] call FUNC(sendTransition) }, []],
+                [1, { [QGVAR(EH_digital), ["Ron_RscDigitalClock_layer", false, 2]] call FUNC(sendTransition) }, []]
             ]};
             case "WATCH": {[
-                [0, { [QGVAR(EH_watch), ["watch_fade", ["FROMBLACK", "OVERLAY", 3]]] call CBA_fnc_globalEvent }, []],
-                [3, { [QGVAR(EH_watch), ["watch_display", [false]]] call CBA_fnc_globalEvent }, []]
+                [0, { [QGVAR(EH_watch), ["watch_fade", ["FROMBLACK", "OVERLAY", 3]]] call FUNC(sendTransition) }, []],
+                [3, { [QGVAR(EH_watch), ["watch_display", [false]]] call FUNC(sendTransition) }, []]
             ]};
             case "NONE": {[
-                [0, { [QGVAR(EH_basic_fade), ["FROMBLACK", 3]] call CBA_fnc_globalEvent }, []]
+                [0, { [QGVAR(EH_basic_fade), ["FROMBLACK", 3]] call FUNC(sendTransition) }, []]
             ]};
             default {[]};
         })
     } else {
         [
-            [1,  { [QGVAR(EH_fadeEnvironment), ["FADEIN", 7]] call CBA_fnc_globalEvent }, []],
+            [1,  { [QGVAR(EH_fadeEnvironment), ["FADEIN", 7]] call FUNC(sendTransition) }, []],
             [10, { [1, 10] call FUNC(gradientTimeAcc) }, []],
             [31, { setTimeMultiplier _this }, _previousTimeAcc]
         ] + (switch (_mode) do {
             case "DIGITAL": {[
-                [1,  { [QGVAR(EH_basic_fade), ["FROMBLACK", 14]] call CBA_fnc_globalEvent }, []],
-                [28, { [QGVAR(EH_digital), ["Ron_RscDigitalClock_layer", false, 2]] call CBA_fnc_globalEvent }, []],
+                [1,  { [QGVAR(EH_basic_fade), ["FROMBLACK", 14]] call FUNC(sendTransition) }, []],
+                [28, { [QGVAR(EH_digital), ["Ron_RscDigitalClock_layer", false, 2]] call FUNC(sendTransition) }, []],
                 [40, _finish, [_requester, _interrupted]]
             ]};
             case "WATCH": {[
-                [1,  { [QGVAR(EH_watch), ["watch_fade", ["FROMBLACK", "OVERLAY", 14]]] call CBA_fnc_globalEvent }, []],
-                [15, { [QGVAR(EH_watch), ["watch_fade", ["FROMBLACK", "BACKGROUND", 10]]] call CBA_fnc_globalEvent }, []],
-                [30, { [QGVAR(EH_watch), ["watch_display", [false]]] call CBA_fnc_globalEvent }, []],
+                [1,  { [QGVAR(EH_watch), ["watch_fade", ["FROMBLACK", "OVERLAY", 14]]] call FUNC(sendTransition) }, []],
+                [15, { [QGVAR(EH_watch), ["watch_fade", ["FROMBLACK", "BACKGROUND", 10]]] call FUNC(sendTransition) }, []],
+                [30, { [QGVAR(EH_watch), ["watch_display", [false]]] call FUNC(sendTransition) }, []],
                 [40, _finish, [_requester, _interrupted]]
             ]};
             case "NONE": {[
-                [1,  { [QGVAR(EH_basic_fade), ["FROMBLACK", 14]] call CBA_fnc_globalEvent }, []],
+                [1,  { [QGVAR(EH_basic_fade), ["FROMBLACK", 14]] call FUNC(sendTransition) }, []],
                 [10, _finish, [_requester, _interrupted]]
             ]};
             default {[

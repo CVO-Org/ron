@@ -28,6 +28,7 @@ class CfgFunctions {
 
             class ron_request {};
             class ron_run {};
+            class sendTransition {};
 
             class timeSkip {};
         };
