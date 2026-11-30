@@ -44,7 +44,7 @@ if ( missionNamespace getVariable [QPVAR(condition_inContact), false] isEqualTo 
 if ((nearestLocations [_pos, PVAR(interruption_location_types), SET(interruption_location_distance)]) isNotEqualTo []) then { _canRON = false; systemChat LLSTRING(msg_nearLocation) };
 
 
-// All players need to be within 25m of the RON Site - except dead players, players with Zeus access and players in blacklisted areas
+// All players need to be within the player distance setting (default 25m) of the RON Site - except dead players, players with Zeus access and players in blacklisted areas
 // copy, so the mission's hashmap isn't changed - entries of the legacy API (vn_ron_, before v1.1) are added, the new API wins
 private _blacklist_posCheck = +(missionNamespace getVariable [QPVAR(api_blacklist_playerDistance), createHashMap]);
 _blacklist_posCheck merge [missionNamespace getVariable ["vn_ron_blacklist_playerDistance", createHashMap], false];
@@ -56,7 +56,7 @@ private _allPlayers = (call BIS_fnc_listPlayers) select { alive _x && { isNull g
     _allPlayers = _allPlayers select { _x distance2D (getMarkerPos _markerName) > _radius };
 } forEach _blacklist_posCheck;
 
-_allPlayers = _allPlayers select { (_x distance2D _pos) > 25 };
+_allPlayers = _allPlayers select { (_x distance2D _pos) > SET(condition_playerDistance) };
 
 if (_allPlayers isNotEqualTo []) then {
     _canRON = false;

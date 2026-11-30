@@ -24,6 +24,30 @@ QSET(test) -> "ADDON_set_test"
     false                                       //    _needRestart - Setting will be marked as needing mission restart after being changed. (optional, default false) <BOOL>
 ] call CBA_fnc_addSetting;
 
+// Cooldown after a RON, in minutes of mission time
+[
+    QSET(condition_didRonRecently_duration),
+    "SLIDER",
+    SETLSTRING(condition_didRonRecently_duration),
+    [LSTRING(set_cat_main), LSTRING(set_cat_31Condition)],
+    [1, 240, 60, 0],
+    1,
+    {},
+    false
+] call CBA_fnc_addSetting;
+
+// All players must be within this distance of the leader who starts the RON
+[
+    QSET(condition_playerDistance),
+    "SLIDER",
+    SETLSTRING(condition_playerDistance),
+    [LSTRING(set_cat_main), LSTRING(set_cat_32Condition)],
+    [10, 500, 25, 0],
+    1,
+    {},
+    false
+] call CBA_fnc_addSetting;
+
 
 [
     QSET(interruption_location_types),          //    _setting     - Unique setting name. Matches resulting variable name <STRING>

@@ -8,6 +8,18 @@
             <Key ID="str_ron_core_set_condition_didRonRecently_desc">
                 <English>When disabled, will ignore the cooldown after previous RON.</English>
             </Key>
+            <Key ID="str_ron_core_set_condition_didRonRecently_duration">
+                <English>Cooldown Duration</English>
+            </Key>
+            <Key ID="str_ron_core_set_condition_didRonRecently_duration_desc">
+                <English>Minutes of mission time after a RON before the next one can be started.\nOnly used when the Did Ron Recently Check is enabled.</English>
+            </Key>
+            <Key ID="str_ron_core_set_condition_playerDistance">
+                <English>Player Distance</English>
+            </Key>
+            <Key ID="str_ron_core_set_condition_playerDistance_desc">
+                <English>All players need to be within this distance (meters) of the leader who starts the RON.\nDead players, Zeus and players in blacklisted areas don't count.</English>
+            </Key>
             <Key ID="str_ron_core_set_displayMode">
                 <English>Watch Mode</English>
             </Key>
