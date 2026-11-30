@@ -22,16 +22,32 @@ switch (_mode) do {
     case "watch_display": {
         _args params [ ["_enable", false, [false] ] ];
 
+        // close exactly the watch we opened - closeDialog would close whatever dialog is on top
+        private _closeWatch = {
+            private _display = uiNamespace getVariable [QGVAR(watchDisplay), displayNull];
+            if (!isNull _display) then { _display closeDisplay 1 };
+            uiNamespace setVariable [QGVAR(watchDisplay), displayNull];
+        };
+
         switch (_enable) do {
             case true:  {
-                createDialog "RscDisplaySOGWatch";
+                call _closeWatch; // a watch left over from an earlier RON
+
+                // on top of displays of other mods, so nothing covers it
+                private _display = createDialog ["RscDisplaySOGWatch", true];
+                uiNamespace setVariable [QGVAR(watchDisplay), _display];
+
                 private _background = uiNamespace getVariable ["RscDisplaySOGWatch_background", controlNull];
                 _background ctrlSetFade 1;
                 _background ctrlCommit 0;
 
+                // safety net: close this watch on the client even if the server's close event never arrives
+                [{
+                    if (!isNull _this) then { _this closeDisplay 1 };
+                }, _display, 70] call CBA_fnc_waitAndExecute;
             };
             case false: {
-                closeDialog 1;
+                call _closeWatch;
             };
         };
     };
