@@ -102,5 +102,76 @@
         ron_core_set_interruption_weight_alarm = _alarm;
         ron_core_set_interruption_weight_attack = _attack;
         ["weights restored", [ron_core_set_interruption_weight_patrol, ron_core_set_interruption_weight_alarm, ron_core_set_interruption_weight_attack], [_patrol, _alarm, _attack]] call autotest_fnc_checkEqual;
+    }],
+
+    ["Patrol units from enemies nearby (#59)", {
+        params ["_ctx"];
+        private _old = [ron_core_set_interruption_enemy_source, ron_core_set_interruption_weight_patrol, ron_core_set_interruption_weight_alarm, ron_core_set_interruption_weight_attack];
+        ron_core_set_interruption_enemy_source = "AUTO";
+        ron_core_set_interruption_weight_patrol = 1;
+        ron_core_set_interruption_weight_alarm = 0;
+        ron_core_set_interruption_weight_attack = 0;
+
+        private _enemy = ["O_Soldier_TL_F", east, 500, 45] call autotest_helper_fnc_spawnUnit;
+        ([player] call ron_core_fnc_interruption) params ["_group", "_type"];
+        private _types = (units _group) apply { typeOf _x };
+        ["patrol spawned", _types isNotEqualTo [], _types] call autotest_fnc_check;
+        ["all of the nearby enemy's type", _types findIf { _x != "O_Soldier_TL_F" } == -1, _types] call autotest_fnc_check;
+        ["side of the nearby enemy", side _group, east] call autotest_fnc_checkEqual;
+
+        { deleteVehicle _x } forEach units _group;
+        deleteVehicle _enemy;
+        _old params ["_source", "_patrol", "_alarm", "_attack"];
+        ron_core_set_interruption_enemy_source = _source;
+        ron_core_set_interruption_weight_patrol = _patrol;
+        ron_core_set_interruption_weight_alarm = _alarm;
+        ron_core_set_interruption_weight_attack = _attack;
+    }],
+
+    ["Patrol units from enemies anywhere (#59)", {
+        params ["_ctx"];
+        private _old = [ron_core_set_interruption_enemy_source, ron_core_set_interruption_weight_patrol, ron_core_set_interruption_weight_alarm, ron_core_set_interruption_weight_attack];
+        ron_core_set_interruption_enemy_source = "AUTO";
+        ron_core_set_interruption_weight_patrol = 1;
+        ron_core_set_interruption_weight_alarm = 0;
+        ron_core_set_interruption_weight_attack = 0;
+
+        private _enemy = ["O_Soldier_SL_F", east, 2500, 90] call autotest_helper_fnc_spawnUnit;
+        ([player] call ron_core_fnc_interruption) params ["_group", "_type"];
+        private _types = (units _group) apply { typeOf _x };
+        ["all of the distant enemy's type", _types isNotEqualTo [] && { _types findIf { _x != "O_Soldier_SL_F" } == -1 }, _types] call autotest_fnc_check;
+
+        { deleteVehicle _x } forEach units _group;
+        deleteVehicle _enemy;
+        _old params ["_source", "_patrol", "_alarm", "_attack"];
+        ron_core_set_interruption_enemy_source = _source;
+        ron_core_set_interruption_weight_patrol = _patrol;
+        ron_core_set_interruption_weight_alarm = _alarm;
+        ron_core_set_interruption_weight_attack = _attack;
+    }],
+
+    ["Patrol units from the classname setting (#59)", {
+        params ["_ctx"];
+        private _old = [ron_core_set_interruption_enemy_source, ron_core_set_interruption_weight_patrol, ron_core_set_interruption_weight_alarm, ron_core_set_interruption_weight_attack];
+        ron_core_set_interruption_enemy_source = "SETTING";
+        ron_core_set_interruption_weight_patrol = 1;
+        ron_core_set_interruption_weight_alarm = 0;
+        ron_core_set_interruption_weight_attack = 0;
+
+        // an enemy nearby is ignored: the units come from the setting (or vanilla soldiers without S.O.G.)
+        private _enemy = ["O_Soldier_TL_F", east, 500, 45] call autotest_helper_fnc_spawnUnit;
+        ([player] call ron_core_fnc_interruption) params ["_group", "_type"];
+        private _types = (units _group) apply { typeOf _x };
+        private _allowed = (ron_interruption_enemy_classes select { isClass (configFile >> "CfgVehicles" >> _x) }) + ["O_Soldier_F", "O_Soldier_AR_F", "O_Soldier_GL_F", "O_medic_F"];
+        ["patrol spawned", _types isNotEqualTo [], _types] call autotest_fnc_check;
+        ["only units of the setting or the vanilla fallback", _types findIf { !(_x in _allowed) } == -1, _types] call autotest_fnc_check;
+
+        { deleteVehicle _x } forEach units _group;
+        deleteVehicle _enemy;
+        _old params ["_source", "_patrol", "_alarm", "_attack"];
+        ron_core_set_interruption_enemy_source = _source;
+        ron_core_set_interruption_weight_patrol = _patrol;
+        ron_core_set_interruption_weight_alarm = _alarm;
+        ron_core_set_interruption_weight_attack = _attack;
     }]
 ]
