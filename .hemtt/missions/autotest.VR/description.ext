@@ -47,6 +47,7 @@ class CfgFunctions {
             class ronRun {};        // T6
             class settingsModule {};// T7
             class messages {};      // T8
+            class watch {};         // T9
         };
     };
 };
