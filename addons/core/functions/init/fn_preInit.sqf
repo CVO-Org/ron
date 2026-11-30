@@ -22,6 +22,13 @@
 
 [ QGVAR(EH_basic_fade), FUNC(basic_fade) ] call CBA_fnc_addEventHandler;
 
+// Group confirmation: the leader asks the members (fn_confirm_start), they answer (fn_confirm_ask)
+[ QGVAR(EH_confirmAsk), FUNC(confirm_ask) ] call CBA_fnc_addEventHandler;
+[ QGVAR(EH_confirmAnswer), {
+    params ["_unit", "_accepted"];
+    if (!isNil QGVAR(confirmPending)) then { GVAR(confirmAnswers) set [netId _unit, _accepted] };
+}] call CBA_fnc_addEventHandler;
+
 [ QGVAR(EH_hint), FUNC(hint) ] call CBA_fnc_addEventHandler;
 
 [ QGVAR(EH_remote), { (_this select 0) call (_this select 1) }] call CBA_fnc_addEventHandler;
@@ -57,7 +64,7 @@
     {
         params ["_unit", "_container", "_item", "_slot", "_params"];
         if ([getPos _unit] call FUNC(canRON)) then {
-            [_unit] call FUNC(ron_request);
+            [_unit] call FUNC(confirm_start);
             (findDisplay 602) closeDisplay 2;
         };
 

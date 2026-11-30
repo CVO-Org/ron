@@ -200,3 +200,26 @@ PVAR(interruption_enemy_size) = [3, 10];
     false                                    //    _needRestart - Setting will be marked as needing mission restart after being changed. (optional, default false) <BOOL>
 ] call CBA_fnc_addSetting;
 
+// Group confirmation: the other players of the leader's group have to accept before the RON starts
+[
+    QSET(confirmation_enabled),
+    "CHECKBOX",
+    SETLSTRING(confirmation_enabled),
+    [LSTRING(set_cat_main), LSTRING(set_cat_1general)],
+    false,
+    1,
+    {},
+    false
+] call CBA_fnc_addSetting;
+
+[
+    QSET(confirmation_time),
+    "SLIDER",
+    SETLSTRING(confirmation_time),
+    [LSTRING(set_cat_main), LSTRING(set_cat_1general)],
+    [10, 60, 20, 0],
+    1,
+    {},
+    false
+] call CBA_fnc_addSetting;
+

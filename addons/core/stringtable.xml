@@ -32,6 +32,18 @@
             <Key ID="str_ron_core_set_condition_playerDistance_desc">
                 <English>All players need to be within this distance (meters) of the leader who starts the RON.\nDead players, Zeus and players in blacklisted areas don't count.</English>
             </Key>
+            <Key ID="str_ron_core_set_confirmation_enabled">
+                <English>Group Confirmation</English>
+            </Key>
+            <Key ID="str_ron_core_set_confirmation_enabled_desc">
+                <English>The other players of the leader's group are asked first, and have to accept in the action menu.\nThe RON only starts when all of them accept in time.</English>
+            </Key>
+            <Key ID="str_ron_core_set_confirmation_time">
+                <English>Confirmation Time</English>
+            </Key>
+            <Key ID="str_ron_core_set_confirmation_time_desc">
+                <English>Seconds the group has to answer. No answer counts as a decline.</English>
+            </Key>
             <Key ID="str_ron_core_set_displayMode">
                 <English>Watch Mode</English>
             </Key>
@@ -168,6 +180,24 @@
             </Key>
         </Container>
         <Container name="Messages">
+            <Key ID="str_ron_core_action_confirmAccept">
+                <English>Accept RON</English>
+            </Key>
+            <Key ID="str_ron_core_action_confirmDecline">
+                <English>Decline RON</English>
+            </Key>
+            <Key ID="str_ron_core_msg_confirmAsk">
+                <English>%1 wants to remain over night. Accept or decline in the action menu.</English>
+            </Key>
+            <Key ID="str_ron_core_msg_confirmAsking">
+                <English>Asking your group...</English>
+            </Key>
+            <Key ID="str_ron_core_msg_confirmDeclined">
+                <English>No RON - declined or no answer: %1</English>
+            </Key>
+            <Key ID="str_ron_core_msg_confirmPending">
+                <English>Still waiting for your group to answer.</English>
+            </Key>
             <Key ID="str_ron_core_msg_didRONRecently">
                 <English>You already did a RON recently.</English>
             </Key>

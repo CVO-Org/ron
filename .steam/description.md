@@ -24,6 +24,8 @@ As group leader:
 
 You need a watch in the watch slot for the inventory option.
 
+With the addon option **Group Confirmation**, the other players of the group are asked first and accept or decline in their action menu. The RON only starts when all of them accept.
+
 # Conditions
 The option is only shown to the group leader, and only in the time window of the chosen mode:
 - **Night to Sunrise** (default): between sunset and one hour before sunrise. Skips to sunrise.

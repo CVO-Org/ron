@@ -47,6 +47,13 @@ class CfgFunctions {
             class digital_client {};
         };
 
+        class confirmation {
+            file = PATH_TO_FUNC_SUB(confirmation);
+            class confirm_ask {};
+            class confirm_removeActions {};
+            class confirm_start {};
+        };
+
         class modules {
             file = PATH_TO_FUNC_SUB(modules);
             class moduleArea {};
