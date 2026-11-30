@@ -26,8 +26,9 @@ private _hint = "";
 
 if (_interrupted) then {
     /* code that happens when they get intterrupted */
-    private _patrol = [_requester] call FUNC(interruption);
-    [QPVAR(interrupted), [_requester, _patrol]] call CBA_fnc_globalEvent;
+    // same wake-up message for every type - the group doesn't know if it's a false alarm
+    ([_requester] call FUNC(interruption)) params ["_patrol", "_type"];
+    [QPVAR(interrupted), [_requester, _patrol, _type]] call CBA_fnc_globalEvent;
 
     _hint = LSTRING(msg_interrupted);
 

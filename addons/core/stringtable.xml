@@ -137,6 +137,24 @@
             <Key ID="str_ron_core_set_interruption_location_types_desc">
                 <English>Defines the types of Locations which will affect the player's ability to start a RON, separated by commas.\nDefault: NameLocal, NameVillage, NameCity, NameCityCapital</English>
             </Key>
+            <Key ID="str_ron_core_set_interruption_weight_alarm">
+                <English>Type Weight - False Alarm</English>
+            </Key>
+            <Key ID="str_ron_core_set_interruption_weight_alarm_desc">
+                <English>How often an interruption is a false alarm: the watch post wakes everyone, but nobody is there.\nThe weights of the types are compared to each other - 0 turns a type off.</English>
+            </Key>
+            <Key ID="str_ron_core_set_interruption_weight_attack">
+                <English>Type Weight - Probing Attack</English>
+            </Key>
+            <Key ID="str_ron_core_set_interruption_weight_attack_desc">
+                <English>How often an interruption is a probing attack: the patrol moves on the camp, ready for combat.\nThe weights of the types are compared to each other - 0 turns a type off.</English>
+            </Key>
+            <Key ID="str_ron_core_set_interruption_weight_patrol">
+                <English>Type Weight - Patrol</English>
+            </Key>
+            <Key ID="str_ron_core_set_interruption_weight_patrol_desc">
+                <English>How often an interruption is an enemy patrol that walks past the camp.\nThe weights of the types are compared to each other - 0 turns a type off.</English>
+            </Key>
             <Key ID="str_ron_core_set_suppress_supressed_cooldown">
                 <English>Suppression - Cooldown</English>
             </Key>

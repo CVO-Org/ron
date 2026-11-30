@@ -2,35 +2,32 @@
 
 /*
 * Author: Zorn
-* Function to execute the interruption
+* Executes an interruption. The type is picked by the weights in the CBA settings:
+* - PATROL: an enemy patrol walks past the camp, then on to the nearest village
+* - ALARM:  a false alarm - the watch post wakes everyone, but nobody is there
+* - ATTACK: a probing attack - the patrol moves on the camp, ready for combat
 *
 * Arguments:
+* 0: Requester <OBJECT>
 *
 * Return Value:
-* Patrol group, grpNull when none was spawned <GROUP>
+* [Patrol group (grpNull when none was spawned), type] <ARRAY>
 *
 * Example:
-* ['something', player] call ron_core_fnc_functionname
+* [player] call ron_core_fnc_interruption
 *
 * Public: No
 */
 
-
 params ["_requester"];
 
+private _weights = [SET(interruption_weight_patrol), SET(interruption_weight_alarm), SET(interruption_weight_attack)];
+private _type = if (_weights isEqualTo [0, 0, 0]) then { "PATROL" } else { ["PATROL", "ALARM", "ATTACK"] selectRandomWeighted _weights };
 
-/*
-private _interruption_type = selectRandom ["ENEMY_PATROL", "NOTHING", "ANIMALS"];
-
-switch (_interruption_type) do {
-    case "value": { };
-};
-
-*/
-
+if (_type == "ALARM") exitWith { [grpNull, "ALARM"] };
 
 // no enemy side selected in the CBA settings - nothing to spawn
-if (PVAR(interruption_enemy_sides) isEqualTo []) exitWith { WARNING("Interruption skipped - no enemy side selected in the CBA settings"); grpNull };
+if (PVAR(interruption_enemy_sides) isEqualTo []) exitWith { WARNING("Interruption without patrol - no enemy side selected in the CBA settings"); [grpNull, "ALARM"] };
 
 private _side = selectRandom PVAR(interruption_enemy_sides);
 
@@ -51,23 +48,12 @@ private _ronPosition = getPos _requester;
 
 private _enemy_direction = ceil random 360;
 private _enemy_distance = linearConversion [0,1,random 1, 150, 350];
-
-private _destination_direction = (_enemy_direction + 180) mod 360;
-private _destination_distance = linearConversion [0,1,random 1, 500, 3000];
-
-private _waypoint_direction = (_enemy_direction + selectRandom [-90, 90]) mod 360;
-private _waypoint_distance = linearConversion [0,1,random 1, 10, 50];
-
 private _pos_enemy_Spawn = _ronPosition getPos [_enemy_distance, _enemy_direction];
-private _pos_waypoint =    _ronPosition getPos [_waypoint_distance, _waypoint_direction];
-private _pos_destination = _ronPosition getPos [_destination_distance, _destination_direction];
-
 
 private _classes = [];
 for "_i" from 1 to _size do {
     _classes pushBack selectRandom _classNames;
 };
-
 
 // https://community.bistudio.com/wiki/BIS_fnc_spawnGroup
 private _grp = [
@@ -81,17 +67,39 @@ private _grp = [
 
 _grp deleteGroupWhenEmpty true;
 
-private _wp1 = _grp addWaypoint [_pos_waypoint, 50];
-_wp1 setWaypointBehaviour selectRandom ["SAFE","AWARE"];
+if (_type == "ATTACK") then {
 
-private _wp2 = _grp addWaypoint [_pos_destination, 50];
+    // probing attack: straight on the camp, then search the area
+    private _wp1 = _grp addWaypoint [_ronPosition, 30];
+    _wp1 setWaypointType "SAD";
+    _wp1 setWaypointBehaviour "AWARE";
+    _wp1 setWaypointCombatMode "RED";
+    _wp1 setWaypointSpeed "NORMAL";
 
-// then on to the nearest village - without one, the patrol stays at its destination
-private _location = nearestLocation [_pos_destination, PVAR(interruption_location_types)];
-if (!isNull _location) then {
-    private _wp3 = _grp addWaypoint [locationPosition _location, 100];
-    _wp3 setWaypointLoiterRadius 200;
-    _wp3 setWaypointLoiterType selectRandom ["CIRCLE", "CIRCLE_L"];
+} else {
+
+    // patrol: walks past the camp, then away and on to the nearest village
+    private _destination_direction = (_enemy_direction + 180) mod 360;
+    private _destination_distance = linearConversion [0,1,random 1, 500, 3000];
+
+    private _waypoint_direction = (_enemy_direction + selectRandom [-90, 90]) mod 360;
+    private _waypoint_distance = linearConversion [0,1,random 1, 10, 50];
+
+    private _pos_waypoint =    _ronPosition getPos [_waypoint_distance, _waypoint_direction];
+    private _pos_destination = _ronPosition getPos [_destination_distance, _destination_direction];
+
+    private _wp1 = _grp addWaypoint [_pos_waypoint, 50];
+    _wp1 setWaypointBehaviour selectRandom ["SAFE","AWARE"];
+
+    _grp addWaypoint [_pos_destination, 50];
+
+    // without a village, the patrol stays at its destination
+    private _location = nearestLocation [_pos_destination, PVAR(interruption_location_types)];
+    if (!isNull _location) then {
+        private _wp3 = _grp addWaypoint [locationPosition _location, 100];
+        _wp3 setWaypointLoiterRadius 200;
+        _wp3 setWaypointLoiterType selectRandom ["CIRCLE", "CIRCLE_L"];
+    };
 };
 
 // cleanup: once the patrol is 10 minutes old and no player is within 1 km, it's deleted
@@ -109,5 +117,4 @@ if (!isNull _location) then {
     _handle call CBA_fnc_removePerFrameHandler;
 }, 30, [_grp, CBA_missionTime]] call CBA_fnc_addPerFrameHandler;
 
-_grp
-
+[_grp, _type]

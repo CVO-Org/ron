@@ -135,7 +135,7 @@ The server raises these CBA events on every machine (`CBA_fnc_globalEvent`), so 
 | Event | Arguments | When |
 |---|---|---|
 | `ron_started` | requester `<OBJECT>`, mode `<STRING>` ("NIGHT", "DAY" or "CUSTOM") | the RON begins |
-| `ron_interrupted` | requester `<OBJECT>`, patrol `<GROUP>` (grpNull when none spawned) | the RON got interrupted, right after the patrol spawned |
+| `ron_interrupted` | requester `<OBJECT>`, patrol `<GROUP>` (grpNull when none spawned), type `<STRING>` ("PATROL", "ALARM" or "ATTACK") | the RON got interrupted, right after the patrol spawned |
 | `ron_finished` | requester `<OBJECT>`, interrupted `<BOOL>` | the transition is over and a new RON can be started |
 
 ```sqf

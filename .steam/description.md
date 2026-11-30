@@ -44,8 +44,11 @@ If a condition isn't met, a chat message tells you which one.
 
 # Interruptions
 - The more enemy groups are within 1000 m, and the closer and bigger they are, the higher the chance of an interruption: between 5% and 75%.
-- When interrupted, the night is cut short and an enemy patrol of 3 to 10 soldiers spawns 150 to 350 m away and walks past the camp.
-- The enemy sides, group size, chances and unit classnames are addon options. The default units are S.O.G. Prairie Fire Viet Cong, so **set your own classnames when you play without S.O.G.**
+- When interrupted, the night is cut short, the watch post wakes everybody and you get control right away. Then one of these happens:
+  - **Patrol**: 3 to 10 enemies spawn 150 to 350 m away and walk past the camp.
+  - **False alarm**: nobody is there.
+  - **Probing attack**: the enemies move on the camp, ready for combat.
+- The enemy sides, group size, chances, the weights of the three types and the unit classnames are addon options. The default units are S.O.G. Prairie Fire Viet Cong; without S.O.G., vanilla soldiers of the enemy side are used unless you set your own classnames.
 
 # The Watch
 - **Analog watch**: the S.O.G. Prairie Fire watch. Needs the S.O.G. Prairie Fire CDLC, otherwise the digital watch is used.
