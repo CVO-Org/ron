@@ -31,6 +31,11 @@
 
 params ["_requester"];
 
+// two leaders can request at the same time - the client only checks before sending the request
+if (!isNil QGVAR(RONinProgress)) exitWith {
+    WARNING_1("RON request of %1 ignored - a RON is already in progress",name _requester);
+};
+
 missionNamespace setVariable [QGVAR(RONinProgress), true, true];
 
 private _previousTimeAcc = timeMultiplier;
