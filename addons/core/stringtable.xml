@@ -224,6 +224,48 @@
             <Key ID="str_ron_core_module_category">
                 <English>Remain Over Night</English>
             </Key>
+            <Key ID="str_ron_core_zeus_area">
+                <English>RON Area</English>
+            </Key>
+            <Key ID="str_ron_core_zeus_area_clear">
+                <English>Remove all RON areas</English>
+            </Key>
+            <Key ID="str_ron_core_zeus_area_radius">
+                <English>Radius</English>
+            </Key>
+            <Key ID="str_ron_core_zeus_area_type">
+                <English>Type</English>
+            </Key>
+            <Key ID="str_ron_core_zeus_block">
+                <English>Block / Allow RON</English>
+            </Key>
+            <Key ID="str_ron_core_zeus_block_off">
+                <English>RON is allowed again</English>
+            </Key>
+            <Key ID="str_ron_core_zeus_block_on">
+                <English>RON is blocked</English>
+            </Key>
+            <Key ID="str_ron_core_zeus_interruptions">
+                <English>RON Interruptions</English>
+            </Key>
+            <Key ID="str_ron_core_zeus_interruptions_always">
+                <English>Always</English>
+            </Key>
+            <Key ID="str_ron_core_zeus_interruptions_chance">
+                <English>By chance (addon options)</English>
+            </Key>
+            <Key ID="str_ron_core_zeus_interruptions_never">
+                <English>Never</English>
+            </Key>
+            <Key ID="str_ron_core_zeus_saved">
+                <English>RON settings saved</English>
+            </Key>
+            <Key ID="str_ron_core_zeus_targetTime">
+                <English>RON Custom Target Time</English>
+            </Key>
+            <Key ID="str_ron_core_zeus_targetTime_desc">
+                <English>Time of day (hours) a RON skips to in the "Custom" mode.</English>
+            </Key>
         </Container>
         <Container name="UX">
             <Key ID="str_ron_core_ron_request">

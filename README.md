@@ -69,6 +69,16 @@ _areas pushBack [getMarkerPos "ronSpot", 300, 300, 0, false];
 missionNamespace setVariable ["ron_areas_allowed", _areas, true];
 ```
 
+### Zeus modules (ZEN)
+With [ZEN - Zeus Enhanced](https://steamcommunity.com/sharedfiles/filedetails/?id=1779063631) loaded, Zeus gets these modules in the category **Remain Over Night**:
+
+| Module | Effect |
+|---|---|
+| Block / Allow RON | toggles `ron_api_block` |
+| RON Interruptions | by chance (addon options), always or never - sets `ron_api_interruption_overwrite` |
+| RON Custom Target Time | the time a RON skips to in the "Custom" mode - sets `ron_api_custom_targetTime` |
+| RON Area | adds an allowed, forbidden or ignore-players circle at the module position, or removes all RON areas |
+
 ### How to blacklist area's from the "are all players nearby" check
 The "RON Ignore Players Area" module does the same with an area instead of a marker and a radius.
 useful for homebase / respawn area or similar.

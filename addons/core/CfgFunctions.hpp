@@ -50,6 +50,7 @@ class CfgFunctions {
         class modules {
             file = PATH_TO_FUNC_SUB(modules);
             class moduleArea {};
+            class zenModules { postInit = 1; };
         };
 
         class interruption {
