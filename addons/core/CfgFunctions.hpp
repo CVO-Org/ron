@@ -27,6 +27,7 @@ class CfgFunctions {
             class nearbyUnits {};
 
             class ron_request {};
+            class randomMessage {};
             class ron_run {};
             class sendTransition {};
 

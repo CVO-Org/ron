@@ -26,11 +26,14 @@ private _hint = "";
 
 if (_interrupted) then {
     /* code that happens when they get intterrupted */
-    // same wake-up message for every type - the group doesn't know if it's a false alarm
+    // the wake-up message doesn't tell the type - a few seconds later a second line hints at it
     ([_requester] call FUNC(interruption)) params ["_patrol", "_type"];
     [QPVAR(interrupted), [_requester, _patrol, _type]] call CBA_fnc_globalEvent;
 
-    _hint = LSTRING(msg_interrupted);
+    _hint = RANDOM_MSG(msg_interrupted);
+
+    private _typeMessage = [format ["msg_interruptionType_%1", toLower _type]] call FUNC(randomMessage);
+    [CBA_fnc_globalEvent, [QGVAR(EH_hint), [_typeMessage]], 6] call CBA_fnc_waitAndExecute;
 
     skipTime (_timeToSkip * linearConversion [0,1,random 1, 0.20, 0.70]);
 
@@ -40,7 +43,7 @@ if (_interrupted) then {
 } else {
     /* code that happens when they dont get interrupted */
     
-    _hint = LSTRING(msg_wakeUp);
+    _hint = RANDOM_MSG(msg_wakeUp);
 
     // never skip backwards when the target time is less than 45 minutes away
     skipTime ( 0 max (_timeToSkip - 0.75) );
