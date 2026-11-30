@@ -69,9 +69,7 @@ QSET(test) -> "ADDON_set_test"
     [LSTRING(set_cat_main), LSTRING(set_cat_32Condition)],                //    _category    - Category for the settings menu + optional sub-category <STRING, ARRAY>
     "NameLocal, NameVillage, NameCity, NameCityCapital", //    _valueInfo   - Extra properties of the setting depending of _settingType. See examples below <ANY>
     1,                                          //    _isGlobal    - 1: all clients share the same setting, 2: setting can't be overwritten (optional, default: 0) <NUMBER>
-    {
-        PVAR(interruption_location_types) = _this splitString ", ";
-    },                                          //    _script      - Script to execute when setting is changed. (optional) <CODE>
+    {},                                          //    _script      - Script to execute when setting is changed. (optional) <CODE>
     false                                       //    _needRestart - Setting will be marked as needing mission restart after being changed. (optional, default false) <BOOL>
 ] call CBA_fnc_addSetting;
 

@@ -66,7 +66,6 @@ QSET(test) -> "ADDON_set_test"
 
 
 
-PVAR(interruption_enemy_sides) = [];
 [
     QSET(interruption_enemy_side_east),        //    _setting     - Unique setting name. Matches resulting variable name <STRING>
     "CHECKBOX",                                //    _settingType - Type of setting. Can be "CHECKBOX", "EDITBOX", "LIST", "SLIDER", "COLOR" or "TIME" <STRING>
@@ -75,13 +74,7 @@ PVAR(interruption_enemy_sides) = [];
     [LSTRING(set_cat_main), LSTRING(set_cat_4Interruption)],                //    _category    - Category for the settings menu + optional sub-category <STRING, ARRAY>
     true,                                    //    _valueInfo   - Extra properties of the setting depending of _settingType. See examples below <ANY>
     1,                                        //    _isGlobal    - 1: all clients share the same setting, 2: setting can't be overwritten (optional, default: 0) <NUMBER>
-    {
-        if (_this) then {
-            PVAR(interruption_enemy_sides) pushBackUnique east;
-        } else {
-            PVAR(interruption_enemy_sides) = PVAR(interruption_enemy_sides) - [east];
-        };
-    },                                        //    _script      - Script to execute when setting is changed. (optional) <CODE>
+    {},                                        //    _script      - Script to execute when setting is changed. (optional) <CODE>
     false                                    //    _needRestart - Setting will be marked as needing mission restart after being changed. (optional, default false) <BOOL>
 ] call CBA_fnc_addSetting;
 
@@ -94,13 +87,7 @@ PVAR(interruption_enemy_sides) = [];
     [LSTRING(set_cat_main), LSTRING(set_cat_4Interruption)],                //    _category    - Category for the settings menu + optional sub-category <STRING, ARRAY>
     false,                                    //    _valueInfo   - Extra properties of the setting depending of _settingType. See examples below <ANY>
     1,                                        //    _isGlobal    - 1: all clients share the same setting, 2: setting can't be overwritten (optional, default: 0) <NUMBER>
-    {
-        if (_this) then {
-            PVAR(interruption_enemy_sides) pushBackUnique west;
-        } else {
-            PVAR(interruption_enemy_sides) = PVAR(interruption_enemy_sides) - [west];
-        };
-    },                                        //    _script      - Script to execute when setting is changed. (optional) <CODE>
+    {},                                        //    _script      - Script to execute when setting is changed. (optional) <CODE>
     false                                    //    _needRestart - Setting will be marked as needing mission restart after being changed. (optional, default false) <BOOL>
 ] call CBA_fnc_addSetting;
 
@@ -113,20 +100,13 @@ PVAR(interruption_enemy_sides) = [];
     [LSTRING(set_cat_main), LSTRING(set_cat_4Interruption)],                //    _category    - Category for the settings menu + optional sub-category <STRING, ARRAY>
     false,                                    //    _valueInfo   - Extra properties of the setting depending of _settingType. See examples below <ANY>
     1,                                        //    _isGlobal    - 1: all clients share the same setting, 2: setting can't be overwritten (optional, default: 0) <NUMBER>
-    {
-        if (_this) then {
-            PVAR(interruption_enemy_sides) pushBackUnique independent;
-        } else {
-            PVAR(interruption_enemy_sides) = PVAR(interruption_enemy_sides) - [independent];
-        };
-    },                                        //    _script      - Script to execute when setting is changed. (optional) <CODE>
+    {},                                        //    _script      - Script to execute when setting is changed. (optional) <CODE>
     false                                    //    _needRestart - Setting will be marked as needing mission restart after being changed. (optional, default false) <BOOL>
 ] call CBA_fnc_addSetting;
 
 
 
 
-PVAR(interruption_enemy_size) = [3, 10];
 [
     QSET(interruption_enemy_size_min),        //    _setting     - Unique setting name. Matches resulting variable name <STRING>
     "SLIDER",                                //    _settingType - Type of setting. Can be "CHECKBOX", "EDITBOX", "LIST", "SLIDER", "COLOR" or "TIME" <STRING>
@@ -135,9 +115,7 @@ PVAR(interruption_enemy_size) = [3, 10];
     [LSTRING(set_cat_main), LSTRING(set_cat_4Interruption)],                //    _category    - Category for the settings menu + optional sub-category <STRING, ARRAY>
     [1, 10, 3, 0],                        //    _valueInfo   - Extra properties of the setting depending of _settingType. See examples below <ANY>
     1,                                        //    _isGlobal    - 1: all clients share the same setting, 2: setting can't be overwritten (optional, default: 0) <NUMBER>
-    {
-        PVAR(interruption_enemy_size) set [0,_this];
-    },                                        //    _script      - Script to execute when setting is changed. (optional) <CODE>
+    {},                                        //    _script      - Script to execute when setting is changed. (optional) <CODE>
     false                                    //    _needRestart - Setting will be marked as needing mission restart after being changed. (optional, default false) <BOOL>
 ] call CBA_fnc_addSetting;
 
@@ -150,9 +128,7 @@ PVAR(interruption_enemy_size) = [3, 10];
     [LSTRING(set_cat_main), LSTRING(set_cat_4Interruption)],                //    _category    - Category for the settings menu + optional sub-category <STRING, ARRAY>
     [2, 24, 10, 0],                        //    _valueInfo   - Extra properties of the setting depending of _settingType. See examples below <ANY>
     1,                                        //    _isGlobal    - 1: all clients share the same setting, 2: setting can't be overwritten (optional, default: 0) <NUMBER>
-    {
-        PVAR(interruption_enemy_size) set [1,_this];
-    },                                        //    _script      - Script to execute when setting is changed. (optional) <CODE>
+    {},                                        //    _script      - Script to execute when setting is changed. (optional) <CODE>
     false                                    //    _needRestart - Setting will be marked as needing mission restart after being changed. (optional, default false) <BOOL>
 ] call CBA_fnc_addSetting;
 
@@ -212,9 +188,7 @@ PVAR(interruption_enemy_size) = [3, 10];
     "vn_o_men_vc_local_03, vn_o_men_vc_local_14, vn_o_men_vc_local_09, vn_o_men_vc_local_11, vn_o_men_vc_local_07",
                                             //    _valueInfo   - Extra properties of the setting depending of _settingType. See examples below <ANY>
     1,                                        //    _isGlobal    - 1: all clients share the same setting, 2: setting can't be overwritten (optional, default: 0) <NUMBER>
-    {
-        PVAR(interruption_enemy_classes) = _this splitString ", ";
-    },                                        //    _script      - Script to execute when setting is changed. (optional) <CODE>
+    {},                                        //    _script      - Script to execute when setting is changed. (optional) <CODE>
     false                                    //    _needRestart - Setting will be marked as needing mission restart after being changed. (optional, default false) <BOOL>
 ] call CBA_fnc_addSetting;
 

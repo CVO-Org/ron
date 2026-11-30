@@ -284,6 +284,24 @@
             <Key ID="str_ron_core_module_category">
                 <English>Remain Over Night</English>
             </Key>
+            <Key ID="str_ron_core_module_settings">
+                <English>RON Mission Settings</English>
+            </Key>
+            <Key ID="str_ron_core_module_settings_desc">
+                <English>The RON settings of this mission. Every value set here replaces the CBA setting (also a server-forced one) for this mission. Left on "CBA setting" or empty, the CBA setting applies. Only one per mission.</English>
+            </Key>
+            <Key ID="str_ron_core_module_settings_duplicate">
+                <English>Only one RON Mission Settings module per mission - the others are ignored.</English>
+            </Key>
+            <Key ID="str_ron_core_module_settings_no">
+                <English>No</English>
+            </Key>
+            <Key ID="str_ron_core_module_settings_useCBA">
+                <English>CBA setting</English>
+            </Key>
+            <Key ID="str_ron_core_module_settings_yes">
+                <English>Yes</English>
+            </Key>
             <Key ID="str_ron_core_zeus_area">
                 <English>RON Area</English>
             </Key>

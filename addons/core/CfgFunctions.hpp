@@ -54,9 +54,16 @@ class CfgFunctions {
             class confirm_start {};
         };
 
+        class settings {
+            file = PATH_TO_FUNC_SUB(settings);
+            class getEnemySides {};
+            class getSetting {};
+        };
+
         class modules {
             file = PATH_TO_FUNC_SUB(modules);
             class moduleArea {};
+            class moduleSettings {};
             class zenModules { postInit = 1; };
         };
 

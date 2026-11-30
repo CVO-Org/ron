@@ -24,7 +24,7 @@ class CfgPatches {
         skipWhenMissingDependencies = 1;
         
         // List of objects (CfgVehicles classes) contained in the addon. Important also for Zeus content (units and groups)
-        units[] = {QPVAR(moduleAreaAllowed), QPVAR(moduleAreaForbidden), QPVAR(moduleAreaIgnorePlayers)};
+        units[] = {QPVAR(moduleAreaAllowed), QPVAR(moduleAreaForbidden), QPVAR(moduleAreaIgnorePlayers), QPVAR(moduleSettings)};
 
         // List of weapons (CfgWeapons classes) contained in the addon.
         weapons[] = {};
@@ -40,6 +40,7 @@ class CfgPatches {
 class CfgVehicles {
     #include "AceActions.hpp"
     #include "CfgModules.hpp"
+    #include "CfgModuleSettings.hpp"
 };
 
 #include "UI\BaseControls.hpp"

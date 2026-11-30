@@ -29,7 +29,7 @@ if (_sides isEqualTo []) exitWith { [east, []] };
 private _isInfantry = { !isPlayer _x && { isNull objectParent _x } };
 
 // 1. near the position
-private _near = ([_pos, _sides, SET(interruption_enemy_outer_radius)] call FUNC(nearbyUnits)) select _isInfantry;
+private _near = ([_pos, _sides, GETSET(interruption_enemy_outer_radius)] call FUNC(nearbyUnits)) select _isInfantry;
 if (_near isNotEqualTo []) exitWith {
     private _closest = ([_near, [], { _x distance2D _pos }, "ASCEND"] call BIS_fnc_sortBy) select 0;
     private _side = side group _closest;
