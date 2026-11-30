@@ -62,7 +62,12 @@ The analog watch blocks player input while it is shown. With the digital watch o
 - All settings are under **Addon Options - Remain Over Night**.
 
 # For Mission Makers and Zeus
-With a few lines of script you can:
+Eden modules under **Systems → Modules → Remain Over Night**:
+- **RON Allowed Area**: once placed, RON is only possible inside an allowed area
+- **RON Forbidden Area**: RON is never possible inside
+- **RON Ignore Players Area**: players inside, e.g. at the base, don't need to be near the leader
+
+With a few lines of script you can also:
 - exclude areas such as the base from the "all players nearby" check
 - force or prevent an interruption
 - block RON for a part of the mission
