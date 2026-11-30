@@ -8,12 +8,6 @@
             <Key ID="str_ron_core_set_condition_didRonRecently_desc">
                 <English>When disabled, will ignore the cooldown after previous RON.</English>
             </Key>
-            <Key ID="str_ron_core_set_disableUserInput">
-                <English>Disable User Inputs</English>
-            </Key>
-            <Key ID="str_ron_core_set_disableUserInput_desc">
-                <English>Disables the users inputs during the watch overlay.\nThis prevents the user to use sth like Ace Interaction to break the watch-overlay.</English>
-            </Key>
             <Key ID="str_ron_core_set_displayMode">
                 <English>Watch Mode</English>
             </Key>

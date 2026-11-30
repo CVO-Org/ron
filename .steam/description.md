@@ -50,7 +50,7 @@ If a condition isn't met, a chat message tells you which one.
 - **Digital watch**: works without any DLC.
 - **None**: only a fade to black and back.
 
-Player input is blocked while the watch is shown. This can be turned off in the addon options.
+The analog watch blocks player input while it is shown. With the digital watch or none, players can still move and act during the RON, so stay together.
 
 # What you need
 - [CBA_A3](https://steamcommunity.com/sharedfiles/filedetails/?id=450814997)
