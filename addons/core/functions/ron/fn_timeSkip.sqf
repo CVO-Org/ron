@@ -7,7 +7,7 @@
 * Arguments:
 *
 * Return Value:
-* None
+* Interrupted <BOOL>
 *
 * Example:
 * ['something', player] call ron_core_fnc_functionname
@@ -56,7 +56,8 @@ if (_interrupted) then {
 
 
 
-[ CBA_fnc_globalEvent , [QGVAR(EH_hint), [_hint]], 25 ] call CBA_fnc_waitAndExecute;
+// when interrupted, the players wake up right away - warn them now
+[ CBA_fnc_globalEvent , [QGVAR(EH_hint), [_hint]], [25, 0] select _interrupted ] call CBA_fnc_waitAndExecute;
 
 // If overcast is above a certain value, it will reduce the current overcast over the next 15 minutes
 // and only then it will take readjust the overcast to the previous value
@@ -65,4 +66,4 @@ if (overcast > 0.5 || {overcastForecast > 0.5}) then {
     [ CBA_fnc_serverEvent , [QGVAR(EH_remote), [[], { nextWeatherChange setOvercast random 0.5 }] ], 15*60] call CBA_fnc_waitAndExecute;
 };
 
-nil
+_interrupted
