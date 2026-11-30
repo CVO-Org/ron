@@ -180,11 +180,17 @@
             <Key ID="str_ron_core_msg_inContact">
                 <English>You're not sure you have shaken off the enemy.</English>
             </Key>
+            <Key ID="str_ron_core_msg_inForbiddenArea">
+                <English>This is no place to rest.</English>
+            </Key>
             <Key ID="str_ron_core_msg_interrupted">
                 <English>The watch post heard something and alerts everybody!</English>
             </Key>
             <Key ID="str_ron_core_msg_nearLocation">
                 <English>You're too close to a village.</English>
+            </Key>
+            <Key ID="str_ron_core_msg_outsideAllowedArea">
+                <English>You can't rest here - find a better spot.</English>
             </Key>
             <Key ID="str_ron_core_msg_playersTooFar">
                 <English>These players are too far away from the RON site: %1</English>
@@ -194,6 +200,29 @@
             </Key>
             <Key ID="str_ron_core_msg_wakeUp">
                 <English>It's time to get ready...</English>
+            </Key>
+        </Container>
+        <Container name="Modules">
+            <Key ID="str_ron_core_module_areaAllowed">
+                <English>RON Allowed Area</English>
+            </Key>
+            <Key ID="str_ron_core_module_areaAllowed_desc">
+                <English>Once at least one allowed area is placed, players can only start a RON inside one of them.</English>
+            </Key>
+            <Key ID="str_ron_core_module_areaForbidden">
+                <English>RON Forbidden Area</English>
+            </Key>
+            <Key ID="str_ron_core_module_areaForbidden_desc">
+                <English>Players can never start a RON inside this area, also when it lies within an allowed area.</English>
+            </Key>
+            <Key ID="str_ron_core_module_areaIgnorePlayers">
+                <English>RON Ignore Players Area</English>
+            </Key>
+            <Key ID="str_ron_core_module_areaIgnorePlayers_desc">
+                <English>Players inside this area, e.g. at the base or a respawn point, don't need to be near the leader who starts a RON.</English>
+            </Key>
+            <Key ID="str_ron_core_module_category">
+                <English>Remain Over Night</English>
             </Key>
         </Container>
         <Container name="UX">

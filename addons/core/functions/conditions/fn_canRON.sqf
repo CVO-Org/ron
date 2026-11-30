@@ -43,6 +43,11 @@ if ( missionNamespace getVariable [QPVAR(condition_inContact), false] isEqualTo 
 // No village or town within the location distance setting
 if ((nearestLocations [_pos, PVAR(interruption_location_types), SET(interruption_location_distance)]) isNotEqualTo []) then { _canRON = false; systemChat LLSTRING(msg_nearLocation) };
 
+// Area modules (fn_moduleArea): with any allowed area, RON only inside one of them - never inside a forbidden area
+private _allowedAreas = missionNamespace getVariable [QPVAR(areas_allowed), []];
+if (_allowedAreas isNotEqualTo [] && { _allowedAreas findIf { _pos inArea _x } == -1 }) then { _canRON = false; systemChat LLSTRING(msg_outsideAllowedArea) };
+if ((missionNamespace getVariable [QPVAR(areas_forbidden), []]) findIf { _pos inArea _x } > -1) then { _canRON = false; systemChat LLSTRING(msg_inForbiddenArea) };
+
 
 // All players need to be within the player distance setting (default 25m) of the RON Site - except dead players, players with Zeus access and players in blacklisted areas
 // copy, so the mission's hashmap isn't changed - entries of the legacy API (vn_ron_, before v1.1) are added, the new API wins
@@ -57,6 +62,10 @@ _allPlayers = _allPlayers select { isPlayer _x && { alive _x } && { isNull getAs
     private _radius = _y;
     _allPlayers = _allPlayers select { _x distance2D (getMarkerPos _markerName) > _radius };
 } forEach _blacklist_posCheck;
+
+// players inside an "Ignore Players" area module don't count
+private _ignoreAreas = missionNamespace getVariable [QPVAR(areas_ignorePlayers), []];
+_allPlayers = _allPlayers select { private _player = _x; _ignoreAreas findIf { _player inArea _x } == -1 };
 
 _allPlayers = _allPlayers select { (_x distance2D _pos) > SET(condition_playerDistance) };
 

@@ -47,6 +47,11 @@ class CfgFunctions {
             class digital_client {};
         };
 
+        class modules {
+            file = PATH_TO_FUNC_SUB(modules);
+            class moduleArea {};
+        };
+
         class interruption {
             file = PATH_TO_FUNC_SUB(interruption);
             class interruption {};

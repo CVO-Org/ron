@@ -48,7 +48,29 @@ This mods needs to be loaded on both, the server and all clients.
 
 ## For Mission Makers And Zeus
 
+### Area modules (Eden)
+Under **Systems → Modules → Remain Over Night**. Each module has an area (ellipse or rectangle) that you set in its attributes.
+
+| Module | Effect |
+|---|---|
+| RON Allowed Area | Once at least one is placed, a RON can only be started inside one of them. |
+| RON Forbidden Area | A RON can never be started inside it, also when it lies within an allowed area. |
+| RON Ignore Players Area | Players inside don't need to be near the leader, e.g. at the base or a respawn point. |
+
+Without any allowed area, a RON can be started anywhere outside the forbidden areas.
+
+The modules fill public arrays of [area arrays](https://community.bistudio.com/wiki/inArea) `[center, a, b, angle, isRectangle]`, which scripts can also change:
+`ron_areas_allowed`, `ron_areas_forbidden`, `ron_areas_ignorePlayers`
+
+```sqf
+// allow RON in a 300 m circle around the marker "ronSpot" - on the server
+private _areas = missionNamespace getVariable ["ron_areas_allowed", []];
+_areas pushBack [getMarkerPos "ronSpot", 300, 300, 0, false];
+missionNamespace setVariable ["ron_areas_allowed", _areas, true];
+```
+
 ### How to blacklist area's from the "are all players nearby" check
+The "RON Ignore Players Area" module does the same with an area instead of a marker and a radius.
 useful for homebase / respawn area or similar.
 
 ```sqf
