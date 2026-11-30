@@ -63,7 +63,8 @@ switch (_mode) do {
         if (isNull _display) exitWith {};
 
         private _ctrl = _display displayCtrl ([1002, 999] select (_target == "BACKGROUND"));
-        _ctrl ctrlSetFade ([1, 0] select (_transition == "TOBLACK"));
+        // to black: fade 0 (visible), from black: fade 1 (clear)
+        _ctrl ctrlSetFade parseNumber (_transition != "TOBLACK");
         _ctrl ctrlCommit _duration;
     };
 
