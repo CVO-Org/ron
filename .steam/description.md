@@ -31,7 +31,7 @@ The option is only shown to the group leader, and only in the time window of the
 - **Custom**: at any time. Skips to a time the mission sets.
 
 When you start it, RON only begins if all of these are true (the distances and times are defaults, all of them are addon options):
-- All players are within 25 m of the group leader. Dead players, Zeus and players in areas the mission excludes, such as the base, don't count.
+- All players are within 25 m of the group leader. Dead players, Zeus and players in areas the mission excludes, such as the base, don't count. An addon option limits this to the leader's own group: then only that group sees the watch, and the others only notice that time has passed.
 - No enemies within 150 m, including vehicle crews.
 - No village or town within 300 m.
 - No player has been shot at in the last 3 minutes.

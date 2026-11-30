@@ -36,6 +36,18 @@ QSET(test) -> "ADDON_set_test"
     false
 ] call CBA_fnc_addSetting;
 
+// Which players have to be close to the leader and see the transition: everyone, or only the leader's group
+[
+    QSET(condition_playerCheck),
+    "LIST",
+    SETLSTRING(condition_playerCheck),
+    [LSTRING(set_cat_main), LSTRING(set_cat_32Condition)],
+    [["ALL", "GROUP"], [LSTRING(set_condition_playerCheck_all), LSTRING(set_condition_playerCheck_group)], 0],
+    1,
+    {},
+    false
+] call CBA_fnc_addSetting;
+
 // All players must be within this distance of the leader who starts the RON
 [
     QSET(condition_playerDistance),

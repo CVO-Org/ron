@@ -49,7 +49,9 @@ if ((nearestLocations [_pos, PVAR(interruption_location_types), SET(interruption
 private _blacklist_posCheck = +(missionNamespace getVariable [QPVAR(api_blacklist_playerDistance), createHashMap]);
 _blacklist_posCheck merge [missionNamespace getVariable ["vn_ron_blacklist_playerDistance", createHashMap], false];
 
-private _allPlayers = (call BIS_fnc_listPlayers) select { alive _x && { isNull getAssignedCuratorLogic _x } };
+// "GROUP": only the players of the requester's group have to be close - fn_canRON runs on the requester's client
+private _allPlayers = [call BIS_fnc_listPlayers, units group player] select (SET(condition_playerCheck) == "GROUP");
+_allPlayers = _allPlayers select { isPlayer _x && { alive _x } && { isNull getAssignedCuratorLogic _x } };
 {
     private _markerName = _x;
     private _radius = _y;

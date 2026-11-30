@@ -14,6 +14,18 @@
             <Key ID="str_ron_core_set_condition_didRonRecently_duration_desc">
                 <English>Minutes of mission time after a RON before the next one can be started.\nOnly used when the Did Ron Recently Check is enabled.</English>
             </Key>
+            <Key ID="str_ron_core_set_condition_playerCheck">
+                <English>Players to Check</English>
+            </Key>
+            <Key ID="str_ron_core_set_condition_playerCheck_all">
+                <English>All players</English>
+            </Key>
+            <Key ID="str_ron_core_set_condition_playerCheck_desc">
+                <English>Which players have to be close to the leader, and see the watch and the fade.\nAll players: everyone on the server.\nOwn group only: the players of the leader's group. The others only notice that time has passed.\nThe "not shot at recently" check always covers all players, as the time skip affects everyone.</English>
+            </Key>
+            <Key ID="str_ron_core_set_condition_playerCheck_group">
+                <English>Own group only</English>
+            </Key>
             <Key ID="str_ron_core_set_condition_playerDistance">
                 <English>Player Distance</English>
             </Key>
