@@ -38,6 +38,8 @@ if (!isNil QGVAR(RONinProgress)) exitWith {
 
 missionNamespace setVariable [QGVAR(RONinProgress), true, true];
 
+[QPVAR(started), [_requester, SET(timeFrame_Mode)]] call CBA_fnc_globalEvent;
+
 private _previousTimeAcc = timeMultiplier;
 
 private _mode = missionNamespace getVariable [QSET(displayMode), "DIGITAL"];
@@ -77,13 +79,20 @@ switch (_mode) do {
 
     private _interrupted = [_requester] call FUNC(timeSkip);
 
+    // end of the RON: a new one can be started, missions get the ron_finished event
+    private _finish = {
+        params ["_requester", "_interrupted"];
+        missionNamespace setVariable [QGVAR(RONinProgress), nil, true];
+        [QPVAR(finished), [_requester, _interrupted]] call CBA_fnc_globalEvent;
+    };
+
     // [delay, code, args] relative to now
     private _schedule = if (_interrupted) then {
         [
             [0,  { [1, 2] call FUNC(gradientTimeAcc) }, []],
             [0,  { [QGVAR(EH_fadeEnvironment), ["FADEIN", 2]] call CBA_fnc_globalEvent }, []],
             [3,  { setTimeMultiplier _this }, _previousTimeAcc],
-            [10, { missionNamespace setVariable [QGVAR(RONinProgress), nil, true] }, []]
+            [10, _finish, [_requester, _interrupted]]
         ] + (switch (_mode) do {
             case "DIGITAL": {[
                 [0, { [QGVAR(EH_basic_fade), ["FROMBLACK", 3]] call CBA_fnc_globalEvent }, []],
@@ -107,20 +116,20 @@ switch (_mode) do {
             case "DIGITAL": {[
                 [1,  { [QGVAR(EH_basic_fade), ["FROMBLACK", 14]] call CBA_fnc_globalEvent }, []],
                 [28, { [QGVAR(EH_digital), ["Ron_RscDigitalClock_layer", false, 2]] call CBA_fnc_globalEvent }, []],
-                [40, { missionNamespace setVariable [QGVAR(RONinProgress), nil, true] }, []]
+                [40, _finish, [_requester, _interrupted]]
             ]};
             case "WATCH": {[
                 [1,  { [QGVAR(EH_watch), ["watch_fade", ["FROMBLACK", "OVERLAY", 14]]] call CBA_fnc_globalEvent }, []],
                 [15, { [QGVAR(EH_watch), ["watch_fade", ["FROMBLACK", "BACKGROUND", 10]]] call CBA_fnc_globalEvent }, []],
                 [30, { [QGVAR(EH_watch), ["watch_display", [false]]] call CBA_fnc_globalEvent }, []],
-                [40, { missionNamespace setVariable [QGVAR(RONinProgress), nil, true] }, []]
+                [40, _finish, [_requester, _interrupted]]
             ]};
             case "NONE": {[
                 [1,  { [QGVAR(EH_basic_fade), ["FROMBLACK", 14]] call CBA_fnc_globalEvent }, []],
-                [10, { missionNamespace setVariable [QGVAR(RONinProgress), nil, true] }, []]
+                [10, _finish, [_requester, _interrupted]]
             ]};
             default {[
-                [10, { missionNamespace setVariable [QGVAR(RONinProgress), nil, true] }, []]
+                [10, _finish, [_requester, _interrupted]]
             ]};
         })
     };
