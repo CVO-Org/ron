@@ -125,6 +125,18 @@
             <Key ID="str_ron_core_set_interruption_enemy_size_min_desc">
                 <English>Defines the minimal size of the enemy group during an interruption.</English>
             </Key>
+            <Key ID="str_ron_core_set_interruption_enemy_source">
+                <English>Patrol Units</English>
+            </Key>
+            <Key ID="str_ron_core_set_interruption_enemy_source_auto">
+                <English>Automatic (enemies in the mission)</English>
+            </Key>
+            <Key ID="str_ron_core_set_interruption_enemy_source_desc">
+                <English>Where the unit types of an interruption patrol come from.\nAutomatic: the AI infantry of the enemy sides near the RON site, else anywhere in the mission, else the classname setting.\nFrom the classname setting: always the "Enemy Unit Classnames".</English>
+            </Key>
+            <Key ID="str_ron_core_set_interruption_enemy_source_setting">
+                <English>From the classname setting</English>
+            </Key>
             <Key ID="str_ron_core_set_interruption_location_distance">
                 <English>Location Distance</English>
             </Key>

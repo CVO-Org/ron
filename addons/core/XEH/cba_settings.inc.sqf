@@ -157,6 +157,18 @@ PVAR(interruption_enemy_size) = [3, 10];
 ] call CBA_fnc_addSetting;
 
 
+// Where the patrol's unit types come from: the enemies in the mission, or the classname setting (fn_getPatrolUnits)
+[
+    QSET(interruption_enemy_source),
+    "LIST",
+    SETLSTRING(interruption_enemy_source),
+    [LSTRING(set_cat_main), LSTRING(set_cat_4Interruption)],
+    [["AUTO", "SETTING"], [LSTRING(set_interruption_enemy_source_auto), LSTRING(set_interruption_enemy_source_setting)], 0],
+    1,
+    {},
+    false
+] call CBA_fnc_addSetting;
+
 // Interruption types - the weights decide how often each type happens (fn_interruption)
 [
     QSET(interruption_weight_patrol),

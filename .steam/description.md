@@ -48,7 +48,8 @@ If a condition isn't met, a chat message tells you which one.
   - **Patrol**: 3 to 10 enemies spawn 150 to 350 m away and walk past the camp.
   - **False alarm**: nobody is there.
   - **Probing attack**: the enemies move on the camp, ready for combat.
-- The enemy sides, group size, chances, the weights of the three types and the unit classnames are addon options. The default units are S.O.G. Prairie Fire Viet Cong; without S.O.G., vanilla soldiers of the enemy side are used unless you set your own classnames.
+- The patrol is made of the same unit types as the enemies in your mission: the enemy infantry near the camp, else anywhere on the map. Without any, the classnames from the addon options are used (S.O.G. Viet Cong by default, vanilla soldiers without S.O.G.).
+- The enemy sides, group size, chances, the weights of the three types and where the units come from are addon options.
 
 # The Watch
 - **Analog watch**: the S.O.G. Prairie Fire watch. Needs the S.O.G. Prairie Fire CDLC, otherwise the digital watch is used.

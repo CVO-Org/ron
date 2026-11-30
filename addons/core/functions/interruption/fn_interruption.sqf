@@ -29,10 +29,23 @@ if (_type == "ALARM") exitWith { [grpNull, "ALARM"] };
 // no enemy side selected in the CBA settings - nothing to spawn
 if (PVAR(interruption_enemy_sides) isEqualTo []) exitWith { WARNING("Interruption without patrol - no enemy side selected in the CBA settings"); [grpNull, "ALARM"] };
 
+private _ronPosition = getPos _requester;
 private _side = selectRandom PVAR(interruption_enemy_sides);
+private _classNames = [];
 
-// only classnames of the loaded mods - the default ones need S.O.G. Prairie Fire
-private _classNames = PVAR(interruption_enemy_classes) select { isClass (configFile >> "CfgVehicles" >> _x) };
+// "Automatic": the unit types of the enemies in the mission - nearby first, then anywhere
+if (SET(interruption_enemy_source) == "AUTO") then {
+    ([_ronPosition, PVAR(interruption_enemy_sides)] call FUNC(getPatrolUnits)) params ["_autoSide", "_autoClasses"];
+    if (_autoClasses isNotEqualTo []) then {
+        _side = _autoSide;
+        _classNames = _autoClasses;
+    };
+};
+
+// the classname setting - only classnames of the loaded mods, the default ones need S.O.G. Prairie Fire
+if (_classNames isEqualTo []) then {
+    _classNames = PVAR(interruption_enemy_classes) select { isClass (configFile >> "CfgVehicles" >> _x) };
+};
 if (_classNames isEqualTo []) then {
     WARNING_1("None of the interruption classnames exist - using vanilla soldiers of side %1. Set them in the CBA settings.",_side);
     _classNames = switch (_side) do {
@@ -43,8 +56,6 @@ if (_classNames isEqualTo []) then {
 };
 PVAR(interruption_enemy_size) params ["_size_min", "_size_max"];
 private _size = ceil random _size_max max _size_min;
-
-private _ronPosition = getPos _requester;
 
 private _enemy_direction = ceil random 360;
 private _enemy_distance = linearConversion [0,1,random 1, 150, 350];

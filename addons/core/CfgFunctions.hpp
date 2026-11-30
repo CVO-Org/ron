@@ -64,6 +64,7 @@ class CfgFunctions {
             file = PATH_TO_FUNC_SUB(interruption);
             class interruption {};
             class interrupt_chance {};
+            class getPatrolUnits {};
         };
     };
 };
