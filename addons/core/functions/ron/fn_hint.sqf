@@ -2,21 +2,22 @@
 
 /*
 * Author: Zorn
-* global hint function for cba Events
+* global hint function for cba Events - localized on each client, so everyone reads their own language
 *
 * Arguments:
+* 0: Stringtable key <STRING>
 *
 * Return Value:
 * None
 *
 * Example:
-* ['something', player] call ron_core_fnc_functionname
+* ["STR_ron_core_msg_wakeUp"] call ron_core_fnc_hint
 *
 * Public: No
 */
 
 if !(hasInterface) exitWith {};
 
-params ["_text"];
+params [["_key", "", [""]]];
 
-systemChat _text;
+systemChat localize _key;

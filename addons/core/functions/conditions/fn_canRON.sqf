@@ -31,17 +31,17 @@ private _canRON = true;
 // CONDITION CHECK DURING EXECUTION
 
 // Didnt got interrupted recently....
-if ( missionNamespace getVariable [QPVAR(suppress_gotInterrupted), false] isEqualTo true ) exitWith { systemChat "Make sure there is no threat first!"; false };
+if ( missionNamespace getVariable [QPVAR(suppress_gotInterrupted), false] isEqualTo true ) exitWith { systemChat LLSTRING(msg_gotInterrupted); false };
 
 // Didnt RON recently....
-if ( missionNamespace getVariable [QPVAR(condition_didRONRecently), false] ) then { _canRON = false; systemChat "You already did RON!" };
+if ( missionNamespace getVariable [QPVAR(condition_didRONRecently), false] ) then { _canRON = false; systemChat LLSTRING(msg_didRONRecently) };
 
 
 // Not in contact (based on suppressed Eventhandler)
-if ( missionNamespace getVariable [QPVAR(condition_inContact), false] isEqualTo true ) then { _canRON = false; systemChat "You're not sure, if you were able to shake the enemies" };
+if ( missionNamespace getVariable [QPVAR(condition_inContact), false] isEqualTo true ) then { _canRON = false; systemChat LLSTRING(msg_inContact) };
 
-// Distance from nearest village > 500 "NameLocal","NameVillage"
-if ((nearestLocations [_pos, PVAR(interruption_location_types), SET(interruption_location_distance)]) isNotEqualTo []) then { _canRON = false; systemChat "You're too close to a village" };
+// No village or town within the location distance setting
+if ((nearestLocations [_pos, PVAR(interruption_location_types), SET(interruption_location_distance)]) isNotEqualTo []) then { _canRON = false; systemChat LLSTRING(msg_nearLocation) };
 
 
 // All players need to be within 25m of the RON Site - except dead players, players with Zeus access and players in blacklisted areas
@@ -60,15 +60,15 @@ _allPlayers = _allPlayers select { (_x distance2D _pos) > 25 };
 
 if (_allPlayers isNotEqualTo []) then {
     _canRON = false;
-    systemChat format ["The following players are to far away from the RON Site: %1", _allPlayers apply { name _x } joinString ", "];
+    systemChat format [LLSTRING(msg_playersTooFar), _allPlayers apply { name _x } joinString ", "];
 };
 
 // Check for enemies nearby
-if ( count ( [_pos, PVAR(interruption_enemy_sides), SET(interruption_enemy_inner_radius) ] call FUNC(nearbyUnits) ) != 0 ) then {
+if ( ([_pos, PVAR(interruption_enemy_sides), SET(interruption_enemy_inner_radius) ] call FUNC(nearbyUnits)) isNotEqualTo [] ) then {
     _canRON = false;
-    systemChat "You dont feel safe here...";
+    systemChat LLSTRING(msg_enemiesNearby);
 };
 
-if (_canRON) then { systemChat "Starting RON soon..." };
+if (_canRON) then { systemChat LLSTRING(msg_starting) };
 
 _canRON
