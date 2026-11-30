@@ -157,6 +157,40 @@ PVAR(interruption_enemy_size) = [3, 10];
 ] call CBA_fnc_addSetting;
 
 
+// Interruption types - the weights decide how often each type happens (fn_interruption)
+[
+    QSET(interruption_weight_patrol),
+    "SLIDER",
+    SETLSTRING(interruption_weight_patrol),
+    [LSTRING(set_cat_main), LSTRING(set_cat_4Interruption)],
+    [0, 10, 6, 0],
+    1,
+    {},
+    false
+] call CBA_fnc_addSetting;
+
+[
+    QSET(interruption_weight_alarm),
+    "SLIDER",
+    SETLSTRING(interruption_weight_alarm),
+    [LSTRING(set_cat_main), LSTRING(set_cat_4Interruption)],
+    [0, 10, 3, 0],
+    1,
+    {},
+    false
+] call CBA_fnc_addSetting;
+
+[
+    QSET(interruption_weight_attack),
+    "SLIDER",
+    SETLSTRING(interruption_weight_attack),
+    [LSTRING(set_cat_main), LSTRING(set_cat_4Interruption)],
+    [0, 10, 1, 0],
+    1,
+    {},
+    false
+] call CBA_fnc_addSetting;
+
 [
     QSET(interruption_enemy_classes),        //    _setting     - Unique setting name. Matches resulting variable name <STRING>
     "EDITBOX",                                //    _settingType - Type of setting. Can be "CHECKBOX", "EDITBOX", "LIST", "SLIDER", "COLOR" or "TIME" <STRING>
