@@ -15,6 +15,8 @@
 * Public: No
 */
 
+if !(hasInterface) exitWith {};
+
 params [
     [ "_layerName", "",     [""]    ],
     [ "_mode",      true,   [true]  ],
