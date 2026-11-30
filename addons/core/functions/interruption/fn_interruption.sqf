@@ -94,3 +94,18 @@ if (!isNull _location) then {
     _wp3 setWaypointLoiterType selectRandom ["CIRCLE", "CIRCLE_L"];
 };
 
+// cleanup: once the patrol is 10 minutes old and no player is within 1 km, it's deleted
+[{
+    params ["_args", "_handle"];
+    _args params ["_grp", "_spawnTime"];
+
+    if (isNull _grp || { units _grp isEqualTo [] }) exitWith { _handle call CBA_fnc_removePerFrameHandler };
+    if (CBA_missionTime < _spawnTime + 600) exitWith {};
+
+    private _units = units _grp;
+    if (allPlayers findIf { private _player = _x; _units findIf { _x distance2D _player < 1000 } > -1 } > -1) exitWith {};
+
+    { deleteVehicle _x } forEach _units;
+    _handle call CBA_fnc_removePerFrameHandler;
+}, 30, [_grp, CBA_missionTime]] call CBA_fnc_addPerFrameHandler;
+
