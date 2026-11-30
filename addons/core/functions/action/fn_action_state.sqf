@@ -16,4 +16,4 @@
 */
 
 params ["_player"];
-if ([getPos _player] call FUNC(canRON)) then { [_player] call FUNC(ron_request) };
+if ([getPos _player] call FUNC(canRON)) then { [_player] call FUNC(confirm_start) };
