@@ -31,7 +31,7 @@ QSET(test) -> "ADDON_set_test"
     SETLSTRING(interruption_location_types),
                                                 //    _title       - Display name or display name + tooltip (optional, default: same as setting name) <STRING, ARRAY>
     [LSTRING(set_cat_main), LSTRING(set_cat_32Condition)],                //    _category    - Category for the settings menu + optional sub-category <STRING, ARRAY>
-    "NameLocal, NameVillage",                   //    _valueInfo   - Extra properties of the setting depending of _settingType. See examples below <ANY>
+    "NameLocal, NameVillage, NameCity, NameCityCapital", //    _valueInfo   - Extra properties of the setting depending of _settingType. See examples below <ANY>
     1,                                          //    _isGlobal    - 1: all clients share the same setting, 2: setting can't be overwritten (optional, default: 0) <NUMBER>
     {
         PVAR(interruption_location_types) = _this splitString ", ";

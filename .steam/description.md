@@ -30,10 +30,10 @@ The option is only shown to the group leader, and only in the time window of the
 - **Day to Sunset**: between sunrise and one hour before sunset. Skips to sunset.
 - **Custom**: at any time. Skips to a time the mission sets.
 
-When you start it, RON only begins if all of these are true (all distances and times are addon options):
-- All players are within 25 m of the group leader. Players in areas the mission excludes, such as the base, don't count.
-- No enemies within 150 m.
-- No village within 300 m.
+When you start it, RON only begins if all of these are true (most distances and times are addon options):
+- All players are within 25 m of the group leader. Dead players, Zeus and players in areas the mission excludes, such as the base, don't count.
+- No enemies within 150 m, including vehicle crews.
+- No village or town within 300 m.
 - No player has been shot at in the last 3 minutes.
 - The group didn't RON in the last hour (can be turned off).
 - The group wasn't interrupted in the last 5 minutes.
