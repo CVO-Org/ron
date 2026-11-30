@@ -47,3 +47,6 @@ class CfgVehicles {
 class RscTitles {
     #include "UI\RscDigitalClock.hpp"
 };
+
+#include "UI\RscDisplayWatch.hpp"
+#include "CfgWatches.hpp"

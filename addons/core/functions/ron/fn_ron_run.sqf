@@ -47,8 +47,6 @@ private _previousTimeAcc = timeMultiplier;
 
 private _mode = GETSET(displayMode);
 if (isNil "_mode") then { _mode = "DIGITAL" };
-// Temp: Default to "DIGITAL" when SOG not loaded.
-if (_mode == "WATCH" && { !isClass (configFile >> "CfgPatches" >> "missions_f_vietnam") }) then { _mode = "DIGITAL" };
 
 
 // ## Phase 1: until the time skip

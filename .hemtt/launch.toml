@@ -35,4 +35,17 @@ mission = "test.vn_khe_sanh"
 dlc = [
     "vn"
 ]
- 
+
+# Every creator DLC - e.g. to test the watch screens of their watches: .\tools\autotest.ps1 cdlc
+[cdlc]
+extends = "default"
+dlc = [
+    "contact",
+    "csla",
+    "gm",
+    "vn",
+    "ws",
+    "spe",
+    "rf",
+    "ef",
+]

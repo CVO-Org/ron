@@ -38,12 +38,11 @@ class CfgFunctions {
             file = PATH_TO_FUNC_SUB(transition);
 
             class watch_client {};
+            class watch {};
 
             class basic_fade {};
 
             class updateDigitalTime {};
-
-            class sog_watch {};
 
             class digital_client {};
         };
