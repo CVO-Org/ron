@@ -35,10 +35,11 @@
         ["group spawned", !isNull _group] call autotest_fnc_check;
         if (isNull _group) exitWith {};
 
-        ron_interruption_enemy_size params ["_min", "_max"];
+        private _min = ["ron_core_set_interruption_enemy_size_min"] call ron_core_fnc_getSetting;
+        private _max = ["ron_core_set_interruption_enemy_size_max"] call ron_core_fnc_getSetting;
         private _count = count units _group;
         ["size within the settings", _count >= _min && { _count <= _max }, [_count, _min, _max]] call autotest_fnc_check;
-        ["side is an enemy side", side _group in ron_interruption_enemy_sides, side _group] call autotest_fnc_check;
+        ["side is an enemy side", side _group in (call ron_core_fnc_getEnemySides), side _group] call autotest_fnc_check;
 
         private _distance = (leader _group) distance2D player;
         ["spawned 150-350 m away", _distance > 140 && { _distance < 360 }, _distance] call autotest_fnc_check;
@@ -162,7 +163,8 @@
         private _enemy = ["O_Soldier_TL_F", east, 500, 45] call autotest_helper_fnc_spawnUnit;
         ([player] call ron_core_fnc_interruption) params ["_group", "_type"];
         private _types = (units _group) apply { typeOf _x };
-        private _allowed = (ron_interruption_enemy_classes select { isClass (configFile >> "CfgVehicles" >> _x) }) + ["O_Soldier_F", "O_Soldier_AR_F", "O_Soldier_GL_F", "O_medic_F"];
+        private _setting = (["ron_core_set_interruption_enemy_classes"] call ron_core_fnc_getSetting) splitString ", ";
+        private _allowed = (_setting select { isClass (configFile >> "CfgVehicles" >> _x) }) + ["O_Soldier_F", "O_Soldier_AR_F", "O_Soldier_GL_F", "O_medic_F"];
         ["patrol spawned", _types isNotEqualTo [], _types] call autotest_fnc_check;
         ["only units of the setting or the vanilla fallback", _types findIf { !(_x in _allowed) } == -1, _types] call autotest_fnc_check;
 

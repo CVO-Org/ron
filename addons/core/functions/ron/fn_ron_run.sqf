@@ -38,14 +38,15 @@ if (!isNil QGVAR(RONinProgress)) exitWith {
 
 missionNamespace setVariable [QGVAR(RONinProgress), true, true];
 
-[QPVAR(started), [_requester, SET(timeFrame_Mode)]] call CBA_fnc_globalEvent;
+[QPVAR(started), [_requester, GETSET(timeFrame_Mode)]] call CBA_fnc_globalEvent;
 
 // who sees the transition: everyone ([]), or only the players of the requester's group
-GVAR(transitionTargets) = [[], (units group _requester) select { isPlayer _x }] select (SET(condition_playerCheck) == "GROUP");
+GVAR(transitionTargets) = [[], (units group _requester) select { isPlayer _x }] select (GETSET(condition_playerCheck) == "GROUP");
 
 private _previousTimeAcc = timeMultiplier;
 
-private _mode = missionNamespace getVariable [QSET(displayMode), "DIGITAL"];
+private _mode = GETSET(displayMode);
+if (isNil "_mode") then { _mode = "DIGITAL" };
 // Temp: Default to "DIGITAL" when SOG not loaded.
 if (_mode == "WATCH" && { !isClass (configFile >> "CfgPatches" >> "missions_f_vietnam") }) then { _mode = "DIGITAL" };
 

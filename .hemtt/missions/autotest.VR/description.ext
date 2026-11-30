@@ -45,6 +45,7 @@ class CfgFunctions {
             class nearbyUnits {};   // T4
             class interruption {};  // T5
             class ronRun {};        // T6
+            class settingsModule {};// T7
         };
     };
 };

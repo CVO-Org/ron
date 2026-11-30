@@ -22,7 +22,7 @@
 if (isServer) then {
 
     // Define GVAR on Mission Start
-    missionNamespace setVariable [QPVAR(suppress_lastSuppressed), -1 * SET(suppress_supressed_cooldown)];
+    missionNamespace setVariable [QPVAR(suppress_lastSuppressed), -1 * GETSET(suppress_supressed_cooldown)];
 
     // A client reports that its player got suppressed - the server's own time is used
     [QGVAR(EH_suppressed), {
@@ -31,7 +31,7 @@ if (isServer) then {
 
     // Broadcast updated QPVAR(condition_inContact) state only when the state changes
     [{
-        private _delta = missionNamespace getVariable [QSET(suppress_supressed_cooldown), 300];
+        private _delta = GETSET(suppress_supressed_cooldown);
         private _newState = (PVAR(suppress_lastSuppressed) + _delta) > CBA_missionTime;
         private _previousState = missionNamespace getVariable [QPVAR(condition_inContact), false];
         if (_previousState isNotEqualTo _newState) then { missionNamespace setVariable [QPVAR(condition_inContact), _newState, true] };

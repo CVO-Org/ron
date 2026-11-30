@@ -1,9 +1,12 @@
-// Eden area modules - included in CfgVehicles
-// The area of each module is stored by fn_moduleArea on the server and checked by fn_canRON.
+// Eden modules - included in CfgVehicles
+// - area modules: the area of each module is stored by fn_moduleArea on the server and checked by fn_canRON
+// - mission settings module: its values are read by fn_getSetting before the CBA settings (fn_moduleSettings)
 
 class Logic;
 class Module_F: Logic {
     class AttributesBase {
+        class Edit;
+        class Combo;
         class ModuleDescription;
     };
     class ModuleDescription;

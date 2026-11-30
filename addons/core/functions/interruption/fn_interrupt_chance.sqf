@@ -32,7 +32,7 @@
 */
 
 
-if !(SET(interruption_enabled)) exitWith {false};
+if !(GETSET(interruption_enabled)) exitWith {false};
 
 // API overwrite - falls back to the legacy API (vn_ron_, before v1.1) when the new variable isn't set
 private _overwrite = missionNamespace getVariable QPVAR(api_interruption_overwrite);
@@ -46,7 +46,7 @@ private _pos = getPos _requester;
 
 // get unique groups
 private _grps = [];
-[_pos, PVAR(interruption_enemy_sides), SET(interruption_enemy_outer_radius)] call FUNC(nearbyUnits) apply { _grps pushBackUnique group _x };
+[_pos, ENEMY_SIDES, GETSET(interruption_enemy_outer_radius)] call FUNC(nearbyUnits) apply { _grps pushBackUnique group _x };
 
 // Array of groups, their size, their distance, sorted by distance
 _grps = [
@@ -56,7 +56,7 @@ _grps = [
     "ASCEND"
 ] call BIS_fnc_sortBy;
 
-private _maxDistance = SET(interruption_enemy_inner_radius);
+private _maxDistance = GETSET(interruption_enemy_inner_radius);
 private _totalChance = 0;
 
 {
@@ -74,6 +74,6 @@ private _totalChance = 0;
 
 } forEach _grps;
 
-private _realChance = linearConversion [0, 1, _totalChance, SET(interruption_chance_min) min SET(interruption_chance_max), SET(interruption_chance_min) max SET(interruption_chance_max), true]; // 0.75 min _totalChance
+private _realChance = linearConversion [0, 1, _totalChance, GETSET(interruption_chance_min) min GETSET(interruption_chance_max), GETSET(interruption_chance_min) max GETSET(interruption_chance_max), true]; // 0.75 min _totalChance
 
 random 1 < _realChance

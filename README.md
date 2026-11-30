@@ -69,6 +69,18 @@ _areas pushBack [getMarkerPos "ronSpot", 300, 300, 0, false];
 missionNamespace setVariable ["ron_areas_allowed", _areas, true];
 ```
 
+### Mission settings module (Eden)
+**RON Mission Settings**, in the same module category, holds the RON settings of this mission as module attributes - one per CBA setting, with the same names.
+
+- Every value set in the module replaces the CBA setting for this mission, also a server-forced one, so the mission behaves the same on every server.
+- Left on "CBA setting" (yes/no and lists) or empty (numbers and texts), the CBA setting applies. A mission can override only some values.
+- Only one per mission: Eden warns when a second one is placed, and at mission start only the first one is used (the RPT says so).
+- Nothing is written into CBA or the server profile. Changing a setting in Addon Options during the mission still works for every value the module leaves to CBA.
+
+CBA's own **Addon Options → Mission** tab in Eden does the same for all CBA settings of all mods; the module keeps RON's settings next to the other RON modules and travels with the module when it is copied into another mission.
+
+Scripts read a setting the same way: `["ron_core_set_condition_playerDistance"] call ron_core_fnc_getSetting`.
+
 ### Zeus modules (ZEN)
 With [ZEN - Zeus Enhanced](https://steamcommunity.com/sharedfiles/filedetails/?id=1779063631) loaded, Zeus gets these modules in the category **Remain Over Night**:
 

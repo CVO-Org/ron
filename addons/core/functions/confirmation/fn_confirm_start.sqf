@@ -20,7 +20,7 @@
 
 params ["_leader"];
 
-if !(SET(confirmation_enabled)) exitWith { [_leader] call FUNC(ron_request) };
+if !(GETSET(confirmation_enabled)) exitWith { [_leader] call FUNC(ron_request) };
 
 private _members = (units group _leader) select { isPlayer _x && { alive _x } && { _x isNotEqualTo _leader } };
 if (_members isEqualTo []) exitWith { [_leader] call FUNC(ron_request) };
@@ -29,7 +29,7 @@ if (!isNil QGVAR(confirmPending)) exitWith { systemChat LLSTRING(msg_confirmPend
 GVAR(confirmPending) = true;
 GVAR(confirmAnswers) = createHashMap;
 
-private _timeout = SET(confirmation_time);
+private _timeout = GETSET(confirmation_time);
 [QGVAR(EH_confirmAsk), [_leader, _timeout], _members] call CBA_fnc_targetEvent;
 systemChat LLSTRING(msg_confirmAsking);
 

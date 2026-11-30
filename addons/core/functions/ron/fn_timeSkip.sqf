@@ -46,12 +46,12 @@ if (_interrupted) then {
     skipTime ( 0 max (_timeToSkip - 0.75) );
 
 
-    if (SET(condition_didRONRecently)) then {
+    if (GETSET(condition_didRONRecently)) then {
         missionNamespace setVariable [QPVAR(condition_didRONRecently), true, true];
         [
             { missionNamespace setVariable [QPVAR(condition_didRONRecently), false, true]; },
             [],
-            60 * SET(condition_didRonRecently_duration)
+            60 * GETSET(condition_didRonRecently_duration)
         ] call CBA_fnc_waitAndExecute;
     };
 };

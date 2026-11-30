@@ -73,6 +73,7 @@ Eden modules under **Systems → Modules → Remain Over Night**:
 - **RON Allowed Area**: once placed, RON is only possible inside an allowed area
 - **RON Forbidden Area**: RON is never possible inside
 - **RON Ignore Players Area**: players inside, e.g. at the base, don't need to be near the leader
+- **RON Mission Settings**: the RON settings of this mission in one place. Every value set there replaces the CBA setting, also a server-forced one.
 
 Zeus modules with [ZEN - Zeus Enhanced](https://steamcommunity.com/sharedfiles/filedetails/?id=1779063631), category **Remain Over Night**: block or allow RON, set interruptions to always or never, set the target time of the Custom mode, and add RON areas live.
 

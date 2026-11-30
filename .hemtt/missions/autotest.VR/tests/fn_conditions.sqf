@@ -13,7 +13,8 @@
     ["Clear position passes", {
         params ["_ctx"];
         private _pos = getPos player;
-        private _locations = nearestLocations [_pos, ron_interruption_location_types, ron_core_set_interruption_location_distance];
+        private _types = (["ron_core_set_interruption_location_types"] call ron_core_fnc_getSetting) splitString ", ";
+        private _locations = nearestLocations [_pos, _types, ["ron_core_set_interruption_location_distance"] call ron_core_fnc_getSetting];
         if (_locations isNotEqualTo []) exitWith { ["a village is near the player on this terrain"] call autotest_fnc_skip };
 
         ["nothing in the way", [_pos] call ron_core_fnc_canRON] call autotest_fnc_check;

@@ -26,7 +26,7 @@ isNil QPVAR(API_block)
     date call BIS_fnc_sunriseSunsetTime params ["_sunrise", "_sunset"];
     private _curr = dayTime; 
 
-    switch (SET(timeFrame_Mode)) do {
+    switch (GETSET(timeFrame_Mode)) do {
         case "NIGHT":  { _sunset  < _curr  || { _curr < (_sunrise - 1) } };
         case "DAY":    { _sunrise < _curr  && { _curr < (_sunset  - 1) } };
         case "CUSTOM": { true };
