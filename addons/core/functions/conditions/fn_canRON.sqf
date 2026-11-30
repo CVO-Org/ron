@@ -44,10 +44,10 @@ if ( missionNamespace getVariable [QPVAR(condition_inContact), false] isEqualTo 
 if ((nearestLocations [_pos, PVAR(interruption_location_types), SET(interruption_location_distance)]) isNotEqualTo []) then { _canRON = false; systemChat "You're too close to a village" };
 
 
-// All Squadmembers( or all players? what about zeus? What about ded people at base?) need to be within 50m of the RON Site.
+// All players need to be within 25m of the RON Site - except dead players, players with Zeus access and players in blacklisted areas
 private _blacklist_posCheck = missionNamespace getVariable [QPVAR(api_blacklist_playerDistance), createHashMap];
 
-private _allPlayers = call BIS_fnc_listPlayers;
+private _allPlayers = (call BIS_fnc_listPlayers) select { alive _x && { isNull getAssignedCuratorLogic _x } };
 {
     private _markerName = _x;
     private _radius = _y;
