@@ -15,6 +15,8 @@
 * Public: No
 */
 
+if !(hasInterface) exitWith {};
+
 params [
     [ "_mode",     "", [""] ],
     [ "_duration", 5,  [0]  ]
