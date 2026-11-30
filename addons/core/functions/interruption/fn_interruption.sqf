@@ -32,8 +32,18 @@ switch (_interruption_type) do {
 // no enemy side selected in the CBA settings - nothing to spawn
 if (PVAR(interruption_enemy_sides) isEqualTo []) exitWith { WARNING("Interruption skipped - no enemy side selected in the CBA settings"); };
 
-private _classNames = PVAR(interruption_enemy_classes);
 private _side = selectRandom PVAR(interruption_enemy_sides);
+
+// only classnames of the loaded mods - the default ones need S.O.G. Prairie Fire
+private _classNames = PVAR(interruption_enemy_classes) select { isClass (configFile >> "CfgVehicles" >> _x) };
+if (_classNames isEqualTo []) then {
+    WARNING_1("None of the interruption classnames exist - using vanilla soldiers of side %1. Set them in the CBA settings.",_side);
+    _classNames = switch (_side) do {
+        case west:        { ["B_Soldier_F", "B_Soldier_AR_F", "B_Soldier_GL_F", "B_medic_F"] };
+        case independent: { ["I_soldier_F", "I_Soldier_AR_F", "I_Soldier_GL_F", "I_medic_F"] };
+        default           { ["O_Soldier_F", "O_Soldier_AR_F", "O_Soldier_GL_F", "O_medic_F"] };
+    };
+};
 PVAR(interruption_enemy_size) params ["_size_min", "_size_max"];
 private _size = ceil random _size_max max _size_min;
 
@@ -76,11 +86,11 @@ _wp1 setWaypointBehaviour selectRandom ["SAFE","AWARE"];
 
 private _wp2 = _grp addWaypoint [_pos_destination, 50];
 
-private _wp3 = _grp addWaypoint [
-    locationPosition nearestLocation [_pos_destination, PVAR(interruption_location_types)],
-    100
-];
-
-_wp3 setWaypointLoiterRadius 200;
-_wp3 setWaypointLoiterType selectRandom ["CIRCLE", "CIRCLE_L"];
+// then on to the nearest village - without one, the patrol stays at its destination
+private _location = nearestLocation [_pos_destination, PVAR(interruption_location_types)];
+if (!isNull _location) then {
+    private _wp3 = _grp addWaypoint [locationPosition _location, 100];
+    _wp3 setWaypointLoiterRadius 200;
+    _wp3 setWaypointLoiterType selectRandom ["CIRCLE", "CIRCLE_L"];
+};
 
