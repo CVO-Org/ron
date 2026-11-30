@@ -52,16 +52,15 @@ If a condition isn't met, a chat message tells you which one.
 - The enemy sides, group size, chances, the weights of the three types and where the units come from are addon options.
 
 # The Watch
-- **Analog watch**: the S.O.G. Prairie Fire watch. Needs the S.O.G. Prairie Fire CDLC, otherwise the digital watch is used.
-- **Digital watch**: works without any DLC.
+- **Watch** (default): a close-up of the watch you wear, with the hands running through the night. Works without any DLC. The S.O.G. Prairie Fire, CSLA Iron Curtain and Global Mobilization watches are shown as themselves, any other watch as the vanilla one.
+- **Digital watch**: the time as text on screen.
 - **None**: only a fade to black and back.
 
-The analog watch blocks player input while it is shown. With the digital watch or none, players can still move and act during the RON, so stay together.
+The watch close-up blocks player input while it is shown. With the digital watch or none, players can still move and act during the RON, so stay together.
 
 # What you need
 - [CBA_A3](https://steamcommunity.com/sharedfiles/filedetails/?id=450814997)
 - Optional: [ACE3](https://steamcommunity.com/sharedfiles/filedetails/?id=463939057) for the ACE Self-Interaction option.
-- Optional: S.O.G. Prairie Fire CDLC for the analog watch.
 - Optional: [ZEN - Zeus Enhanced](https://steamcommunity.com/sharedfiles/filedetails/?id=1779063631) for the Zeus modules.
 
 # For Server Admins
