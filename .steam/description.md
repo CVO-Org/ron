@@ -56,6 +56,7 @@ The analog watch blocks player input while it is shown. With the digital watch o
 - [CBA_A3](https://steamcommunity.com/sharedfiles/filedetails/?id=450814997)
 - Optional: [ACE3](https://steamcommunity.com/sharedfiles/filedetails/?id=463939057) for the ACE Self-Interaction option.
 - Optional: S.O.G. Prairie Fire CDLC for the analog watch.
+- Optional: [ZEN - Zeus Enhanced](https://steamcommunity.com/sharedfiles/filedetails/?id=1779063631) for the Zeus modules.
 
 # For Server Admins
 - The mod has to be loaded on the server and on all clients.
@@ -66,6 +67,8 @@ Eden modules under **Systems → Modules → Remain Over Night**:
 - **RON Allowed Area**: once placed, RON is only possible inside an allowed area
 - **RON Forbidden Area**: RON is never possible inside
 - **RON Ignore Players Area**: players inside, e.g. at the base, don't need to be near the leader
+
+Zeus modules with [ZEN - Zeus Enhanced](https://steamcommunity.com/sharedfiles/filedetails/?id=1779063631), category **Remain Over Night**: block or allow RON, set interruptions to always or never, set the target time of the Custom mode, and add RON areas live.
 
 With a few lines of script you can also:
 - exclude areas such as the base from the "all players nearby" check
