@@ -38,6 +38,8 @@ jobs:
       workshop-id: '3438988923'
       # workshop-id-dev: '0000000000'      # without it, pre-releases do nothing
       # mod-name-dev: 'Example Mod [DEV]'  # default: "<mod-name> [DEV]"
+      # Workshop page: .steam/description.md + preview.png (max. 1 MB).
+      # Every release overwrites manual edits of the description and preview on Steam - edit the files instead.
       # discord-message-stable: 'RemainOverNight got updated! ||<@&ROLE_ID>||'   # default: '<mod-name> Stable got updated - Version 1.2.3.'
       # discord-message-dev: 'RemainOverNight DEV got updated! ||<@&ROLE_ID>||'
       # discord-avatar-url: 'https://raw.githubusercontent.com/<owner>/<repo>/main/img/<logo>.png'

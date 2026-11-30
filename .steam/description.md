@@ -1,0 +1,81 @@
+<!-- Steam Workshop description, converted to BBCode on every full release.
+     Edits on the Workshop page are overwritten - change this file instead. -->
+
+# Support the Project
+![Support the Project](https://i.imgur.com/3Qd4tiO.gif)
+
+# [Join Our Discord!](https://discord.gg/ag4v6kxYAa)
+
+# Found an Issue?
+Please report it on GitHub: [github.com/CVO-Org/ron/issues](https://github.com/CVO-Org/ron/issues)
+Attach your RPT file and describe step by step how to make the problem happen again. Without that, a bug is very hard to fix.
+
+# RemainOverNight
+Let your group skip the night (or the day) on their own, with no Zeus needed. The group leader starts a Remain Over Night (RON), the screen fades to the passing hours on a watch, and the group wakes up at sunrise.
+
+The night isn't always quiet: an enemy patrol may walk past the camp and the watch post wakes everybody up early.
+
+Inspired by the RON scenes of the S.O.G. Prairie Fire campaign.
+
+# How to Use
+As group leader:
+- Double-click your watch in the inventory, or
+- with ACE3, use the ACE Self-Interaction Menu: **Attempt to Remain Over Night**.
+
+You need a watch in the watch slot for the inventory option.
+
+# Conditions
+The option is only shown to the group leader, and only in the time window of the chosen mode:
+- **Night to Sunrise** (default): between sunset and one hour before sunrise. Skips to sunrise.
+- **Day to Sunset**: between sunrise and one hour before sunset. Skips to sunset.
+- **Custom**: at any time. Skips to a time the mission sets.
+
+When you start it, RON only begins if all of these are true (all distances and times are addon options):
+- All players are within 25 m of the group leader. Players in areas the mission excludes, such as the base, don't count.
+- No enemies within 150 m.
+- No village within 300 m.
+- No player has been shot at in the last 3 minutes.
+- The group didn't RON in the last hour (can be turned off).
+- The group wasn't interrupted in the last 5 minutes.
+
+If a condition isn't met, a chat message tells you which one.
+
+# Interruptions
+- The more enemy groups are within 1000 m, and the closer and bigger they are, the higher the chance of an interruption: between 5% and 75%.
+- When interrupted, the night is cut short and an enemy patrol of 3 to 10 soldiers spawns 150 to 350 m away and walks past the camp.
+- The enemy sides, group size, chances and unit classnames are addon options. The default units are S.O.G. Prairie Fire Viet Cong, so **set your own classnames when you play without S.O.G.**
+
+# The Watch
+- **Analog watch**: the S.O.G. Prairie Fire watch. Needs the S.O.G. Prairie Fire CDLC, otherwise the digital watch is used.
+- **Digital watch**: works without any DLC.
+- **None**: only a fade to black and back.
+
+Player input is blocked while the watch is shown. This can be turned off in the addon options.
+
+# What you need
+- [CBA_A3](https://steamcommunity.com/sharedfiles/filedetails/?id=450814997)
+- Optional: [ACE3](https://steamcommunity.com/sharedfiles/filedetails/?id=463939057) for the ACE Self-Interaction option.
+- Optional: S.O.G. Prairie Fire CDLC for the analog watch.
+
+# For Server Admins
+- The mod has to be loaded on the server and on all clients.
+- All settings are under **Addon Options - Remain Over Night**.
+
+# For Mission Makers and Zeus
+With a few lines of script you can:
+- exclude areas such as the base from the "all players nearby" check
+- force or prevent an interruption
+- block RON for a part of the mission
+- set the target time of the Custom mode
+
+[Scripting API on GitHub](https://github.com/CVO-Org/ron#for-mission-makers-and-zeus)
+
+# Contribute
+Pull requests are welcome: [Contributing](https://github.com/CVO-Org/ron/blob/main/CONTRIBUTING.md)
+
+# Credits
+- Skippie
+- OverlordZorn
+
+# Links
+- [GitHub: RemainOverNight](https://github.com/CVO-Org/ron) and its [releases](https://github.com/CVO-Org/ron/releases)
