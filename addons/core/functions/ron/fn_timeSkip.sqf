@@ -28,7 +28,7 @@ if (_interrupted) then {
     /* code that happens when they get intterrupted */
     [_requester] call FUNC(interruption);
 
-    _hint = "The watchpost heard something and alearts everybody...";
+    _hint = LSTRING(msg_interrupted);
 
     skipTime (_timeToSkip * linearConversion [0,1,random 1, 0.20, 0.70]);
 
@@ -38,7 +38,7 @@ if (_interrupted) then {
 } else {
     /* code that happens when they dont get interrupted */
     
-    _hint = "Its time to get ready...";
+    _hint = LSTRING(msg_wakeUp);
 
     // never skip backwards when the target time is less than 45 minutes away
     skipTime ( 0 max (_timeToSkip - 0.75) );

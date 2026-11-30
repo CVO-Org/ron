@@ -33,13 +33,13 @@
                 <English>Maximal Chance</English>
             </Key>
             <Key ID="str_ron_core_set_interruption_chance_max_desc">
-                <English>Maximal Chance for interruptions to occour.</English>
+                <English>Maximal Chance for interruptions to occur.</English>
             </Key>
             <Key ID="str_ron_core_set_interruption_chance_min">
                 <English>Minimal Chance</English>
             </Key>
             <Key ID="str_ron_core_set_interruption_chance_min_desc">
-                <English>Minimal Chance for interruptions to occour.</English>
+                <English>Minimal Chance for interruptions to occur.</English>
             </Key>
             <Key ID="str_ron_core_set_interruption_enemy_classes">
                 <English>Enemy Unit Classnames</English>
@@ -66,7 +66,7 @@
                 <English>Defines the Sides which are considered enemy.</English>
             </Key>
             <Key ID="str_ron_core_set_interruption_enemy_side_guer">
-                <English>Enemy Side - Indipendent</English>
+                <English>Enemy Side - Independent</English>
             </Key>
             <Key ID="str_ron_core_set_interruption_enemy_side_guer_desc">
                 <English>Defines the Sides which are considered enemy.</English>
@@ -111,7 +111,7 @@
                 <English>Mode</English>
             </Key>
             <Key ID="str_ron_core_set_timeFrame_Mode_desc">
-                <English>Defines when a timeskip can be done.\n1. Night to Sunrise: Start RON between sunset and sunrise. Skip to Sunrise.\n2. Night to Sunrise: Start RON between sunrise and sunset. Skip to Sunset.\n3. Custom: Can start anytime, will skip to api defined time.</English>
+                <English>Defines when a timeskip can be done.\n1. Night to Sunrise: Start RON between sunset and sunrise. Skip to Sunrise.\n2. Day to Sunset: Start RON between sunrise and sunset. Skip to Sunset.\n3. Custom: Can start anytime, will skip to api defined time.</English>
             </Key>
             <Key ID="str_ron_core_set_timeFrame_mode_1_NightToSunrise">
                 <English>1. Night to Sunrise</English>
@@ -141,6 +141,35 @@
             </Key>
             <Key ID="str_ron_core_set_cat_main">
                 <English>Remain Over Night</English>
+            </Key>
+        </Container>
+        <Container name="Messages">
+            <Key ID="str_ron_core_msg_didRONRecently">
+                <English>You already did a RON recently.</English>
+            </Key>
+            <Key ID="str_ron_core_msg_enemiesNearby">
+                <English>You don't feel safe here...</English>
+            </Key>
+            <Key ID="str_ron_core_msg_gotInterrupted">
+                <English>Make sure there is no threat first!</English>
+            </Key>
+            <Key ID="str_ron_core_msg_inContact">
+                <English>You're not sure you have shaken off the enemy.</English>
+            </Key>
+            <Key ID="str_ron_core_msg_interrupted">
+                <English>The watch post heard something and alerts everybody!</English>
+            </Key>
+            <Key ID="str_ron_core_msg_nearLocation">
+                <English>You're too close to a village.</English>
+            </Key>
+            <Key ID="str_ron_core_msg_playersTooFar">
+                <English>These players are too far away from the RON site: %1</English>
+            </Key>
+            <Key ID="str_ron_core_msg_starting">
+                <English>Starting RON soon...</English>
+            </Key>
+            <Key ID="str_ron_core_msg_wakeUp">
+                <English>It's time to get ready...</English>
             </Key>
         </Container>
         <Container name="UX">
