@@ -31,22 +31,22 @@ private _canRON = true;
 // CONDITION CHECK DURING EXECUTION
 
 // Didnt got interrupted recently....
-if ( missionNamespace getVariable [QPVAR(suppress_gotInterrupted), false] isEqualTo true ) exitWith { systemChat LLSTRING(msg_gotInterrupted); false };
+if ( missionNamespace getVariable [QPVAR(suppress_gotInterrupted), false] isEqualTo true ) exitWith { systemChat LRANDOM_MSG(msg_gotInterrupted); false };
 
 // Didnt RON recently....
-if ( missionNamespace getVariable [QPVAR(condition_didRONRecently), false] ) then { _canRON = false; systemChat LLSTRING(msg_didRONRecently) };
+if ( missionNamespace getVariable [QPVAR(condition_didRONRecently), false] ) then { _canRON = false; systemChat LRANDOM_MSG(msg_didRONRecently) };
 
 
 // Not in contact (based on suppressed Eventhandler)
-if ( missionNamespace getVariable [QPVAR(condition_inContact), false] isEqualTo true ) then { _canRON = false; systemChat LLSTRING(msg_inContact) };
+if ( missionNamespace getVariable [QPVAR(condition_inContact), false] isEqualTo true ) then { _canRON = false; systemChat LRANDOM_MSG(msg_inContact) };
 
 // No village or town within the location distance setting
-if ((nearestLocations [_pos, LOCATION_TYPES, GETSET(interruption_location_distance)]) isNotEqualTo []) then { _canRON = false; systemChat LLSTRING(msg_nearLocation) };
+if ((nearestLocations [_pos, LOCATION_TYPES, GETSET(interruption_location_distance)]) isNotEqualTo []) then { _canRON = false; systemChat LRANDOM_MSG(msg_nearLocation) };
 
 // Area modules (fn_moduleArea): with any allowed area, RON only inside one of them - never inside a forbidden area
 private _allowedAreas = missionNamespace getVariable [QPVAR(areas_allowed), []];
-if (_allowedAreas isNotEqualTo [] && { _allowedAreas findIf { _pos inArea _x } == -1 }) then { _canRON = false; systemChat LLSTRING(msg_outsideAllowedArea) };
-if ((missionNamespace getVariable [QPVAR(areas_forbidden), []]) findIf { _pos inArea _x } > -1) then { _canRON = false; systemChat LLSTRING(msg_inForbiddenArea) };
+if (_allowedAreas isNotEqualTo [] && { _allowedAreas findIf { _pos inArea _x } == -1 }) then { _canRON = false; systemChat LRANDOM_MSG(msg_outsideAllowedArea) };
+if ((missionNamespace getVariable [QPVAR(areas_forbidden), []]) findIf { _pos inArea _x } > -1) then { _canRON = false; systemChat LRANDOM_MSG(msg_inForbiddenArea) };
 
 
 // All players need to be within the player distance setting (default 25m) of the RON Site - except dead players, players with Zeus access and players in blacklisted areas
@@ -71,15 +71,15 @@ _allPlayers = _allPlayers select { (_x distance2D _pos) > GETSET(condition_playe
 
 if (_allPlayers isNotEqualTo []) then {
     _canRON = false;
-    systemChat format [LLSTRING(msg_playersTooFar), _allPlayers apply { name _x } joinString ", "];
+    systemChat format [LRANDOM_MSG(msg_playersTooFar), _allPlayers apply { name _x } joinString ", "];
 };
 
 // Check for enemies nearby
 if ( ([_pos, ENEMY_SIDES, GETSET(interruption_enemy_inner_radius) ] call FUNC(nearbyUnits)) isNotEqualTo [] ) then {
     _canRON = false;
-    systemChat LLSTRING(msg_enemiesNearby);
+    systemChat LRANDOM_MSG(msg_enemiesNearby);
 };
 
-if (_canRON) then { systemChat LLSTRING(msg_starting) };
+if (_canRON) then { systemChat LRANDOM_MSG(msg_starting) };
 
 _canRON

@@ -231,35 +231,161 @@
             <Key ID="str_ron_core_msg_didRONRecently">
                 <English>You already did a RON recently.</English>
             </Key>
+            <Key ID="str_ron_core_msg_didRONRecently_2">
+                <English>The men are rested. There's work to do.</English>
+            </Key>
+            <Key ID="str_ron_core_msg_didRONRecently_3">
+                <English>You only just got up. Get moving.</English>
+            </Key>
+            <Key ID="str_ron_core_msg_didRONRecently_4">
+                <English>Nobody is tired enough to sleep again yet.</English>
+            </Key>
             <Key ID="str_ron_core_msg_enemiesNearby">
                 <English>You don't feel safe here...</English>
+            </Key>
+            <Key ID="str_ron_core_msg_enemiesNearby_2">
+                <English>Something moved out there. Not here.</English>
+            </Key>
+            <Key ID="str_ron_core_msg_enemiesNearby_3">
+                <English>The enemy is too close to rest.</English>
+            </Key>
+            <Key ID="str_ron_core_msg_enemiesNearby_4">
+                <English>You have a bad feeling about this place.</English>
             </Key>
             <Key ID="str_ron_core_msg_gotInterrupted">
                 <English>Make sure there is no threat first!</English>
             </Key>
+            <Key ID="str_ron_core_msg_gotInterrupted_2">
+                <English>Nobody is closing an eye while they're still out there.</English>
+            </Key>
+            <Key ID="str_ron_core_msg_gotInterrupted_3">
+                <English>Not after that scare. Check the perimeter first.</English>
+            </Key>
+            <Key ID="str_ron_core_msg_gotInterrupted_4">
+                <English>The men are still on edge from the last alarm.</English>
+            </Key>
             <Key ID="str_ron_core_msg_inContact">
                 <English>You're not sure you have shaken off the enemy.</English>
+            </Key>
+            <Key ID="str_ron_core_msg_inContact_2">
+                <English>Not with rounds still flying around.</English>
+            </Key>
+            <Key ID="str_ron_core_msg_inContact_3">
+                <English>You were under fire minutes ago - break contact first.</English>
+            </Key>
+            <Key ID="str_ron_core_msg_inContact_4">
+                <English>Your ears are still ringing. They might be following you.</English>
             </Key>
             <Key ID="str_ron_core_msg_inForbiddenArea">
                 <English>This is no place to rest.</English>
             </Key>
+            <Key ID="str_ron_core_msg_inForbiddenArea_2">
+                <English>Not here. Too exposed.</English>
+            </Key>
+            <Key ID="str_ron_core_msg_inForbiddenArea_3">
+                <English>Nobody sleeps in this place.</English>
+            </Key>
+            <Key ID="str_ron_core_msg_inForbiddenArea_4">
+                <English>Orders are clear: no stopping in this area.</English>
+            </Key>
             <Key ID="str_ron_core_msg_interrupted">
                 <English>The watch post heard something and alerts everybody!</English>
+            </Key>
+            <Key ID="str_ron_core_msg_interrupted_2">
+                <English>A hand on your shoulder - "Wake up. Quiet."</English>
+            </Key>
+            <Key ID="str_ron_core_msg_interrupted_3">
+                <English>The guard taps everyone awake. Something is out there.</English>
+            </Key>
+            <Key ID="str_ron_core_msg_interrupted_4">
+                <English>Stand to! Movement in the treeline!</English>
+            </Key>
+            <Key ID="str_ron_core_msg_interruptionType_alarm">
+                <English>Just an animal in the bushes. Nobody is going back to sleep now.</English>
+            </Key>
+            <Key ID="str_ron_core_msg_interruptionType_alarm_2">
+                <English>Nothing there. Probably the wind - or nerves.</English>
+            </Key>
+            <Key ID="str_ron_core_msg_interruptionType_alarm_3">
+                <English>The noise stops. Whatever it was, it's gone.</English>
+            </Key>
+            <Key ID="str_ron_core_msg_interruptionType_attack">
+                <English>They know you're here - they're coming straight at you!</English>
+            </Key>
+            <Key ID="str_ron_core_msg_interruptionType_attack_2">
+                <English>Movement closing in on the perimeter! Get ready!</English>
+            </Key>
+            <Key ID="str_ron_core_msg_interruptionType_attack_3">
+                <English>Contact front! They're probing the camp!</English>
+            </Key>
+            <Key ID="str_ron_core_msg_interruptionType_patrol">
+                <English>Voices and footsteps pass by in the dark. Stay low.</English>
+            </Key>
+            <Key ID="str_ron_core_msg_interruptionType_patrol_2">
+                <English>A patrol, moving past. They haven't seen you - yet.</English>
+            </Key>
+            <Key ID="str_ron_core_msg_interruptionType_patrol_3">
+                <English>Equipment rattles nearby. Hold your fire, let them pass.</English>
             </Key>
             <Key ID="str_ron_core_msg_nearLocation">
                 <English>You're too close to a village.</English>
             </Key>
+            <Key ID="str_ron_core_msg_nearLocation_2">
+                <English>Too many eyes around here. Move away from the village.</English>
+            </Key>
+            <Key ID="str_ron_core_msg_nearLocation_3">
+                <English>A dog barks nearby. Locals would find you here.</English>
+            </Key>
+            <Key ID="str_ron_core_msg_nearLocation_4">
+                <English>Too close to people. Find a quieter spot.</English>
+            </Key>
             <Key ID="str_ron_core_msg_outsideAllowedArea">
                 <English>You can't rest here - find a better spot.</English>
+            </Key>
+            <Key ID="str_ron_core_msg_outsideAllowedArea_2">
+                <English>This isn't where you were told to hold up.</English>
+            </Key>
+            <Key ID="str_ron_core_msg_outsideAllowedArea_3">
+                <English>No cover worth the name here. Find the planned site.</English>
+            </Key>
+            <Key ID="str_ron_core_msg_outsideAllowedArea_4">
+                <English>Command wants you somewhere else for the night.</English>
             </Key>
             <Key ID="str_ron_core_msg_playersTooFar">
                 <English>These players are too far away from the RON site: %1</English>
             </Key>
+            <Key ID="str_ron_core_msg_playersTooFar_2">
+                <English>Not everyone is here yet: %1</English>
+            </Key>
+            <Key ID="str_ron_core_msg_playersTooFar_3">
+                <English>Close up first - still missing: %1</English>
+            </Key>
+            <Key ID="str_ron_core_msg_playersTooFar_4">
+                <English>You won't leave anyone outside the perimeter. Waiting for: %1</English>
+            </Key>
             <Key ID="str_ron_core_msg_starting">
                 <English>Starting RON soon...</English>
             </Key>
+            <Key ID="str_ron_core_msg_starting_2">
+                <English>Set up the perimeter, we stay here tonight.</English>
+            </Key>
+            <Key ID="str_ron_core_msg_starting_3">
+                <English>Claymores out, watch rotation set. Get some rest.</English>
+            </Key>
+            <Key ID="str_ron_core_msg_starting_4">
+                <English>Good spot. The men settle in.</English>
+            </Key>
             <Key ID="str_ron_core_msg_wakeUp">
                 <English>It's time to get ready...</English>
+            </Key>
+            <Key ID="str_ron_core_msg_wakeUp_2">
+                <English>First light. Pack up and move out.</English>
+            </Key>
+            <Key ID="str_ron_core_msg_wakeUp_3">
+                <English>A quiet night. Stand to, then get moving.</English>
+            </Key>
+            <Key ID="str_ron_core_msg_wakeUp_4">
+                <English>Stiff and cold, but alive. Time to go.</English>
             </Key>
         </Container>
         <Container name="Modules">

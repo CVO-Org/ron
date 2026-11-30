@@ -46,6 +46,7 @@ class CfgFunctions {
             class interruption {};  // T5
             class ronRun {};        // T6
             class settingsModule {};// T7
+            class messages {};      // T8
         };
     };
 };
