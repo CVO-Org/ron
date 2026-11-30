@@ -1,7 +1,5 @@
-class CfgFunctions
-{
-    class ADDON
-    {
+class CfgFunctions {
+    class ADDON {
         class action {
             file = PATH_TO_FUNC_SUB(action);
             class action_cond {};

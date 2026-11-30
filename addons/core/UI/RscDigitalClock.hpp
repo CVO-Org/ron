@@ -19,8 +19,7 @@ class PVAR(RscDigitalClock) {
             size = 0.1;
             text = "69:69:69";
 
-            class Attributes
-            {
+            class Attributes {
                 font = "LCD14";
                 color = "#ff0000";
                 align = "right";
