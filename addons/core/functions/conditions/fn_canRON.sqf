@@ -45,7 +45,9 @@ if ((nearestLocations [_pos, PVAR(interruption_location_types), SET(interruption
 
 
 // All players need to be within 25m of the RON Site - except dead players, players with Zeus access and players in blacklisted areas
-private _blacklist_posCheck = missionNamespace getVariable [QPVAR(api_blacklist_playerDistance), createHashMap];
+// copy, so the mission's hashmap isn't changed - entries of the legacy API (vn_ron_, before v1.1) are added, the new API wins
+private _blacklist_posCheck = +(missionNamespace getVariable [QPVAR(api_blacklist_playerDistance), createHashMap]);
+_blacklist_posCheck merge [missionNamespace getVariable ["vn_ron_blacklist_playerDistance", createHashMap], false];
 
 private _allPlayers = (call BIS_fnc_listPlayers) select { alive _x && { isNull getAssignedCuratorLogic _x } };
 {

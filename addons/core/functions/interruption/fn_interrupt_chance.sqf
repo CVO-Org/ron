@@ -34,7 +34,10 @@
 
 if !(SET(interruption_enabled)) exitWith {false};
 
-if (!isNil QPVAR(api_interruption_overwrite) && { PVAR(api_interruption_overwrite) isEqualType true }) exitWith { PVAR(api_interruption_overwrite) };
+// API overwrite - falls back to the legacy API (vn_ron_, before v1.1) when the new variable isn't set
+private _overwrite = missionNamespace getVariable QPVAR(api_interruption_overwrite);
+if (isNil "_overwrite") then { _overwrite = missionNamespace getVariable "vn_ron_interruption_overwrite" };
+if (!isNil "_overwrite" && { _overwrite isEqualType true }) exitWith { _overwrite };
 
 params ["_requester"];
 
