@@ -49,7 +49,7 @@ if (_interrupted) then {
         [
             { missionNamespace setVariable [QPVAR(condition_didRONRecently), false, true]; },
             [],
-            60*60
+            60 * SET(condition_didRonRecently_duration)
         ] call CBA_fnc_waitAndExecute;
     };
 };
