@@ -95,4 +95,22 @@ missionNamespace setVariable [
     6.5, // number - 0..24 - reference: https://community.bistudio.com/wiki/dayTime
     true
 ];
+```
+
+### Events
+The server raises these CBA events on every machine (`CBA_fnc_globalEvent`), so missions and other mods can react to a RON:
+
+| Event | Arguments | When |
+|---|---|---|
+| `ron_started` | requester `<OBJECT>`, mode `<STRING>` ("NIGHT", "DAY" or "CUSTOM") | the RON begins |
+| `ron_interrupted` | requester `<OBJECT>`, patrol `<GROUP>` (grpNull when none spawned) | the RON got interrupted, right after the patrol spawned |
+| `ron_finished` | requester `<OBJECT>`, interrupted `<BOOL>` | the transition is over and a new RON can be started |
+
+```sqf
+// e.g. in initPlayerLocal.sqf: rested after a quiet night
+["ron_finished", {
+    params ["_requester", "_interrupted"];
+    if (!_interrupted) then { player setFatigue 0 };
+}] call CBA_fnc_addEventHandler;
+```
 

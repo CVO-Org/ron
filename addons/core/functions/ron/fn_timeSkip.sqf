@@ -26,7 +26,8 @@ private _hint = "";
 
 if (_interrupted) then {
     /* code that happens when they get intterrupted */
-    [_requester] call FUNC(interruption);
+    private _patrol = [_requester] call FUNC(interruption);
+    [QPVAR(interrupted), [_requester, _patrol]] call CBA_fnc_globalEvent;
 
     _hint = LSTRING(msg_interrupted);
 

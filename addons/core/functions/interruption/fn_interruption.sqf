@@ -7,7 +7,7 @@
 * Arguments:
 *
 * Return Value:
-* None
+* Patrol group, grpNull when none was spawned <GROUP>
 *
 * Example:
 * ['something', player] call ron_core_fnc_functionname
@@ -30,7 +30,7 @@ switch (_interruption_type) do {
 
 
 // no enemy side selected in the CBA settings - nothing to spawn
-if (PVAR(interruption_enemy_sides) isEqualTo []) exitWith { WARNING("Interruption skipped - no enemy side selected in the CBA settings"); };
+if (PVAR(interruption_enemy_sides) isEqualTo []) exitWith { WARNING("Interruption skipped - no enemy side selected in the CBA settings"); grpNull };
 
 private _side = selectRandom PVAR(interruption_enemy_sides);
 
@@ -108,4 +108,6 @@ if (!isNull _location) then {
     { deleteVehicle _x } forEach _units;
     _handle call CBA_fnc_removePerFrameHandler;
 }, 30, [_grp, CBA_missionTime]] call CBA_fnc_addPerFrameHandler;
+
+_grp
 
